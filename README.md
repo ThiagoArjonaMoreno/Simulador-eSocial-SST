@@ -37,5 +37,7 @@ Apoiar aulas, treinamentos e atividades práticas de SST e Engenharia de Seguran
 
 ---
 
-## 🚀 Como Executar e Publicar
+## [Acesse o Guia de Uso completo](./GUIA_DE_USO.md)
+
+## Como Executar essa Aplicação web
 Basta Clicar no link: https://thiagoarjonamoreno.github.io/Simulador-eSocial-SST/
