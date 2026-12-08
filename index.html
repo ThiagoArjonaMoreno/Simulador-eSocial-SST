@@ -1,0 +1,3179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eSocial Web SST — Simulador Acadêmico (Leiaute S-1.3 | Prof. Thiago Moreno)</title>
+  <!--
+    ========================================================================================
+    PROJETO: Simulador Acadêmico eSocial Web — Módulo Saúde e Segurança no Trabalho (SST)
+    AUTOR / IDEIA ORIGINAL: Prof. Thiago Moreno (GitHub: ThiagoArjonaMoreno)
+    DESENVOLVIMENTO DO CÓDIGO: Criado por Prof. Thiago Moreno com assistência do Gemini (Google)
+    BASE NORMATIVA: Manual de Orientação do eSocial (MOS) — Versão S-1.3 (Consol. até NO 11.2026)
+    LICENÇA / USO: Projeto aberto para fins educacionais e acadêmicos. Cópias, forks e melhorias
+                   são bem-vindos, mantendo os devidos créditos ao Prof. Thiago Moreno.
+    ========================================================================================
+  -->
+  <style>
+    :root {
+      /* Paleta inspirada no Portal Web Geral do eSocial / Gov.br */
+      --esocial-navy: #071d41;
+      --esocial-blue: #1351b4;
+      --esocial-blue-hover: #0c326f;
+      --esocial-blue-light: #dbe8fb;
+      --esocial-teal: #168821;
+      --esocial-teal-bg: #e3f5e6;
+      --esocial-amber: #b56c00;
+      --esocial-amber-bg: #fff5c2;
+      --esocial-red: #c92a2a;
+      --esocial-red-bg: #ffe3e3;
+      --bg-page: #f0f2f5;
+      --bg-card: #ffffff;
+      --border-color: #d0d7de;
+      --text-main: #1f2328;
+      --text-muted: #59636e;
+      --shadow-sm: 0 1px 3px rgba(7, 29, 65, 0.08);
+      --shadow-md: 0 4px 12px rgba(7, 29, 65, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Rawline, Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    /* Barra Superior Gov / eSocial */
+    .gov-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e1e4e8;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .gov-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--esocial-navy);
+      letter-spacing: -0.3px;
+    }
+    .gov-brand span.gov-logo {
+      font-size: 16px;
+      font-weight: 900;
+      color: #1351b4;
+    }
+    .gov-brand span.gov-logo b { color: #ffcc00; text-shadow: 0 0 1px #071d41; }
+
+    /* Cabeçalho Principal eSocial Web */
+    .esocial-header {
+      background: linear-gradient(90deg, var(--esocial-navy) 0%, var(--esocial-blue) 100%);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+    }
+    .esocial-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .esocial-badge-logo {
+      background: #ffffff;
+      color: var(--esocial-navy);
+      font-weight: 800;
+      font-size: 19px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .esocial-badge-logo span { color: #168821; }
+    .esocial-subtitle h1 { font-size: 17px; font-weight: 600; }
+    .esocial-subtitle p { font-size: 12px; opacity: 0.88; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Aviso Acadêmico e Créditos (Solicitado pelo Prof. Thiago Moreno) */
+    .academic-banner {
+      background: #fffbeb;
+      border-bottom: 2px solid #f59e0b;
+      padding: 10px 24px;
+      font-size: 12.5px;
+      color: #451a03;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .academic-banner strong { color: #92400e; }
+    .academic-banner a {
+      color: var(--esocial-blue);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Notificação inline discreta (substitui alert) */
+    .toast-banner {
+      max-width: 1420px;
+      margin: 12px auto 0;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: #e8f1fc;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--esocial-blue);
+      color: #0c326f;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Menu de Navegação Estilo Portal eSocial */
+    .esocial-nav {
+      background: #ffffff;
+      border-bottom: 2px solid var(--esocial-blue);
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab:hover { background: #f4f7fb; color: var(--esocial-blue); }
+    .nav-tab.active {
+      color: var(--esocial-blue);
+      border-bottom-color: var(--esocial-blue);
+      background: #f0f6ff;
+    }
+    .nav-tab .tag-opt {
+      font-size: 10px;
+      background: #e9ecef;
+      color: #495057;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .nav-tab .tag-sst {
+      font-size: 10px;
+      background: var(--esocial-blue-light);
+      color: var(--esocial-navy);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Container Principal */
+    .main-container {
+      max-width: 1420px;
+      margin: 18px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .main-container { grid-template-columns: 1fr; }
+    }
+
+    /* Cards Estilo Portal Web */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .card-header {
+      background: #f6f8fa;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 14px;
+      font-weight: 700;
+      color: var(--esocial-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+    .card-body { padding: 14px; }
+
+    /* Formulários */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; position: relative; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #24292f;
+    }
+    label .req { color: var(--esocial-red); font-weight: 700; }
+    label .xml-tag {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: #6e7781;
+      font-weight: 400;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #b8c2cc;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--esocial-blue);
+      box-shadow: 0 0 0 2px rgba(19, 81, 180, 0.18);
+    }
+    input[readonly] { background: #f3f4f6; color: #4b5563; }
+
+    /* Fieldsets / Blocos do Leiaute S-1.3 */
+    fieldset.esocial-group {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+    fieldset.esocial-group legend {
+      padding: 0 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--esocial-blue);
+      background: #ffffff;
+      border: 1px solid #dbe8fb;
+      border-radius: 4px;
+    }
+
+    /* Botões */
+    .btn {
+      padding: 7px 13px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--esocial-blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--esocial-blue-hover); }
+    .btn-success { background: var(--esocial-teal); color: #ffffff; }
+    .btn-success:hover { background: #116b1a; }
+    .btn-warning { background: #d97706; color: #ffffff; }
+    .btn-warning:hover { background: #b45309; }
+    .btn-danger { background: var(--esocial-red); color: #ffffff; }
+    .btn-danger:hover { background: #a61e1e; }
+    .btn-outline {
+      background: #ffffff;
+      border-color: #b8c2cc;
+      color: var(--esocial-navy);
+    }
+    .btn-outline:hover { background: #f3f4f6; border-color: var(--esocial-blue); }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; }
+
+    /* Combobox pesquisável para Tabelas eSocial */
+    .search-combo-wrap { position: relative; }
+    .search-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: 210px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--esocial-blue);
+      border-top: none;
+      border-radius: 0 0 4px 4px;
+      z-index: 999;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+    .search-dropdown.open { display: block; }
+    .search-item {
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .search-item:hover { background: var(--esocial-blue-light); }
+    .search-item strong { color: var(--esocial-navy); font-family: Consolas, monospace; }
+
+    /* Badges de Status RET */
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-ok { background: var(--esocial-teal-bg); color: var(--esocial-teal); border: 1px solid #a3d9a5; }
+    .pill-err { background: var(--esocial-red-bg); color: var(--esocial-red); border: 1px solid #ffa8a8; }
+    .pill-warn { background: var(--esocial-amber-bg); color: var(--esocial-amber); border: 1px solid #ffe066; }
+
+    /* Painel de Retorno do Ambiente Nacional */
+    .retorno-box {
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 14px;
+      border-left: 5px solid #64748b;
+      background: #f8fafc;
+    }
+    .retorno-box.sucesso {
+      border-left-color: var(--esocial-teal);
+      background: #f2fbf4;
+    }
+    .retorno-box.erro {
+      border-left-color: var(--esocial-red);
+      background: #fff5f5;
+    }
+    .retorno-box.advertencia {
+      border-left-color: var(--esocial-amber);
+      background: #fffbeb;
+    }
+    .ocorrencia-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .pedagogia-tip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #eef6ff;
+      border-left: 3px solid var(--esocial-blue);
+      border-radius: 3px;
+      font-size: 12.5px;
+      color: #0c326f;
+    }
+
+    /* Itens repetíveis (exames, agentes, EPIs) */
+    .repeatable-row {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .repeatable-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--esocial-navy);
+    }
+
+    /* Tabelas */
+    table.esocial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.esocial-table th, table.esocial-table td {
+      border: 1px solid #d0d7de;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.esocial-table th {
+      background: #f0f4f8;
+      color: var(--esocial-navy);
+      font-weight: 700;
+    }
+
+    /* Visualizador XML */
+    pre.xml-viewer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 5px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11.5px;
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Injetor de Armadilhas */
+    .trap-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      margin-bottom: 5px;
+      font-size: 11.5px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Estilos específicos para Impressão / PDF do Relatório */
+    @media print {
+      body { background: #ffffff; font-size: 12px; }
+      .gov-topbar, .esocial-header, .academic-banner, .toast-banner, .esocial-nav,
+      .sidebar-col, .no-print { display: none !important; }
+      .main-container { display: block; max-width: 100%; margin: 0; padding: 0; }
+      #panel-relatorio { display: block !important; }
+      .card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Gov.br Simulada -->
+  <div class="gov-topbar">
+    <div class="gov-brand">
+      <span class="gov-logo">gov<b>.</b>br</span>
+      <span>|</span>
+      <span>SIMULADOR ACADÊMICO — MÓDULO WEB SST (LEIAUTE S-1.3 / NO 11.2026)</span>
+    </div>
+    <div>
+      <span>Ambiente de Treinamento Didático • Sem validade jurídica</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal eSocial Web -->
+  <header class="esocial-header">
+    <div class="esocial-title-group">
+      <div class="esocial-badge-logo">e<span>Social</span></div>
+      <div class="esocial-subtitle">
+        <h1>Portal Web SST — Escrituração Digital das Obrigações Fiscais, Previdenciárias e Trabalhistas</h1>
+        <p>Simulador de Transmissão de Eventos de Saúde e Segurança no Trabalho (S-2210, S-2220, S-2240) e Encadeamento RET</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" onclick="abrirTab('tab-relatorio')" title="Gerar Relatório PDF do Simulado">
+        📄 Relatório PDF do Simulado
+      </button>
+    </div>
+  </header>
+
+  <!-- Aviso Acadêmico e Créditos (Prof. Thiago Moreno + Gemini) -->
+  <div class="academic-banner">
+    <div>
+      <strong>⚠️ AVISO ACADÊMICO:</strong> Este é um <strong>simulador didático</strong> desenvolvido para exercícios acadêmicos de transmissão de eventos de SST no eSocial (S-1.3). Falhas ou simplificações podem surgir.
+      Você está convidado a ser um <strong>colaborador do projeto</strong> enviando melhorias ou fazendo uma cópia (<em>fork</em>) do código para criar sua versão — <strong>sempre mantendo os créditos ao Prof. Thiago Moreno</strong>, criador da ideia base (código estruturado com apoio do <em>Gemini / Google</em>).
+    </div>
+    <div>
+      <a href="https://github.com/ThiagoArjonaMoreno" target="_blank" rel="noopener">GitHub: ThiagoArjonaMoreno</a>
+    </div>
+  </div>
+
+  <!-- Banner de Notificação do Simulador -->
+  <div id="toast-notificacao" class="toast-banner hidden" role="status" aria-live="polite">
+    <span id="toast-texto"></span>
+    <button type="button" class="btn btn-outline btn-sm" onclick="esconderNotificacao()">Fechar</button>
+  </div>
+
+  <!-- Menu de Navegação Estilo eSocial Web -->
+  <nav class="esocial-nav">
+    <button class="nav-tab active" data-tab="tab-preliminares" onclick="abrirTab('tab-preliminares')">
+      0. Base RET & Preliminares <span class="tag-opt">S-1000/S-2200</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-s2210" onclick="abrirTab('tab-s2210')">
+      S-2210 (CAT) <span class="tag-sst">SST</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-s2220" onclick="abrirTab('tab-s2220')">
+      S-2220 (ASO / Monitoramento) <span class="tag-sst">SST</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-s2240" onclick="abrirTab('tab-s2240')">
+      S-2240 (Agentes Nocivos) <span class="tag-sst">SST</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-s2230" onclick="abrirTab('tab-s2230')">
+      S-2230 (Afastamento) <span class="tag-opt">OPTATIVO</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-s2221" onclick="abrirTab('tab-s2221')">
+      S-2221 (Toxicológico) <span class="tag-opt">OPTATIVO</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-s3000" onclick="abrirTab('tab-s3000')">
+      S-3000 (Exclusão) <span class="tag-opt">OPTATIVO</span>
+    </button>
+    <button class="nav-tab" data-tab="tab-relatorio" onclick="abrirTab('tab-relatorio')">
+      📊 Histórico & Relatório PDF
+    </button>
+  </nav>
+
+  <!-- Layout Principal: Coluna Lateral (Estado do RET + Armadilhas) + Área de Trabalho -->
+  <div class="main-container">
+
+    <!-- COLUNA ESQUERDA: IDENTIFICAÇÃO DO ALUNO, STATUS DO RET E INJETOR DE ARMADILHAS -->
+    <aside class="sidebar-col">
+      <!-- Identificação Opcional do Estudante -->
+      <div class="card">
+        <div class="card-header">
+          <span>🎓 Identificação do Aluno (Para o PDF)</span>
+        </div>
+        <div class="card-body">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label>Nome do Aluno (Opcional — padrão: "Estudante")</label>
+            <input type="text" id="alunoNome" placeholder="Ex.: Ana Paula Silva (ou deixe em branco)" />
+          </div>
+          <div class="form-group">
+            <label>Turma / Disciplina (Opcional)</label>
+            <input type="text" id="alunoTurma" placeholder="Ex.: Pós-Graduação Eng. Seg. Trabalho" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel do Ambiente Nacional / RET Atual -->
+      <div class="card">
+        <div class="card-header">
+          <span>🗄️ Registro de Eventos Trabalhistas (RET)</span>
+          <span class="status-pill pill-ok" id="retBadgeGeral">Base Ativa</span>
+        </div>
+        <div class="card-body" style="font-size:12px;">
+          <p style="color:var(--text-muted); margin-bottom:8px;">
+            O eSocial valida todo evento de SST contra o estado atual do Empregador e do Trabalhador no RET:
+          </p>
+          <div id="resumoRetSidebar" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:8px; line-height:1.55;">
+            <!-- Preenchido via JS -->
+          </div>
+          <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="sortearCenario(false)">🎲 Sortear Cenário Limpo</button>
+            <button class="btn btn-warning btn-sm" onclick="sortearCenario(true)">💣 Sortear com Armadilha</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Injetor de Armadilhas do RH/DP no RET -->
+      <div class="card">
+        <div class="card-header">
+          <span>🧪 Injetor de Armadilhas no RET (RH/DP)</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
+            Simule falhas causadas por eventos anteriores (RH/DP) para testar se o aluno identifica que o bloqueio não é erro de preenchimento do SST:
+          </p>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('SEM_S1000')">
+            1. Empregador sem S-1000 cadastrado (Cod. 102)
+          </button>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('SEM_S1005')">
+            2. Estabelecimento/Lotação sem S-1005/S-1020
+          </button>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('SO_S2190')">
+            3. Trabalhador só com S-2190 (sem S-2200)
+          </button>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('DESLIGADO')">
+            4. Trabalhador já desligado (S-2299 anterior)
+          </button>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('DATA_PRE_ADMISSAO')">
+            5. Data de admissão posterior ao evento SST
+          </button>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('CATEGORIA_FACULTATIVA')">
+            6. Categoria 901 (Estagiário) ou 104 (Doméstico)
+          </button>
+          <button class="btn btn-outline trap-btn" onclick="injetarArmadilha('CPF_DIVERGENTE')">
+            7. CPF/Matrícula divergente da base RET
+          </button>
+          <button class="btn btn-success btn-sm" style="width:100%; margin-top:6px; justify-content:center;" onclick="restaurarRetValido()">
+            ✅ Restaurar Base RET Válida (Sem Armadilhas)
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COLUNA DIREITA: ABAS DOS EVENTOS -->
+    <main>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 0: CONFIGURAÇÃO MANUAL / SORTEADA DOS EVENTOS PRELIMINARES (RET)  -->
+      <!-- ===================================================================== -->
+      <section id="tab-preliminares" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <span>⚙️ Configuração da Base Prévia no RET (Eventos Preliminares S-1000, S-1005, S-2190, S-2200, S-2299)</span>
+            <div>
+              <button class="btn btn-outline btn-sm" onclick="limparPreliminares()">🧹 Limpar Campos</button>
+              <button class="btn btn-primary btn-sm" onclick="salvarPreliminares()">💾 Atualizar Base RET</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+              Você pode <strong>preencher manualmente</strong> os dados prévios abaixo ou usar os botões de <strong>Sorteio</strong> na barra lateral. Esses dados simulam o que o Departamento Pessoal / RH já transmitiu (ou deixou de transmitir) ao Ambiente Nacional antes dos eventos de SST.
+            </p>
+
+            <fieldset class="esocial-group">
+              <legend>1. Eventos de Tabela do Empregador (S-1000, S-1005 e S-1020)</legend>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Status do S-1000 (Info Empregador) <span class="req">*</span></label>
+                  <select id="ret_s1000_status">
+                    <option value="ATIVO">Transmitido e Vigente (OK)</option>
+                    <option value="INEXISTENTE">Não transmitido (Inexistente no RET)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tipo Inscrição Empregador <span class="xml-tag">&lt;tpInsc&gt;</span></label>
+                  <select id="ret_tpInsc">
+                    <option value="1">1 - CNPJ</option>
+                    <option value="2">2 - CPF (CAEPF/Segurado Especial)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Nº Inscrição (CNPJ/CPF) <span class="xml-tag">&lt;nrInsc&gt;</span></label>
+                  <input type="text" id="ret_nrInsc" value="12345678000199" maxlength="14" />
+                </div>
+                <div class="form-group">
+                  <label>Razão Social / Nome Empregador</label>
+                  <input type="text" id="ret_razaoSocial" value="METALÚRGICA SÃO PAULO LTDA" />
+                </div>
+                <div class="form-group">
+                  <label>Início de Validade S-1000 <span class="xml-tag">&lt;iniValid&gt;</span></label>
+                  <input type="month" id="ret_iniValid" value="2021-01" />
+                </div>
+                <div class="form-group">
+                  <label>Status do S-1005 (Estabelecimento) & S-1020 (Lotação)</label>
+                  <select id="ret_s1005_status">
+                    <option value="ATIVO">Cadastrados e Vigentes (OK)</option>
+                    <option value="INEXISTENTE">Estabelecimento/Lotação não localizado no RET</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>CNPJ/CNO/CAEPF do Estabelecimento <span class="xml-tag">&lt;nrInsc&gt;</span></label>
+                  <input type="text" id="ret_estabInsc" value="12345678000199" maxlength="14" />
+                </div>
+                <div class="form-group">
+                  <label>Código Lotação Tributária <span class="xml-tag">&lt;codLotacao&gt;</span></label>
+                  <input type="text" id="ret_codLotacao" value="LOT-FAB-01" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="esocial-group">
+              <legend>2. Eventos Não Periódicos de Vínculo do Trabalhador (S-2190, S-2200, S-2300, S-2299)</legend>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Situação do Cadastro do Trabalhador no RET <span class="req">*</span></label>
+                  <select id="ret_trab_status">
+                    <option value="S2200_ATIVO">S-2200 (Admissão Completa) — Vínculo Ativo</option>
+                    <option value="S2300_ATIVO">S-2300 (TSVE - Sem Vínculo) — Ativo</option>
+                    <option value="SO_S2190">Apenas S-2190 (Admissão Preliminar) — Sem S-2200</option>
+                    <option value="DESLIGADO">Vínculo Encerrado (S-2299 / S-2399 transmitido)</option>
+                    <option value="INEXISTENTE">Trabalhador inexistente na base RET</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>CPF do Trabalhador <span class="xml-tag">&lt;cpfTrab&gt;</span></label>
+                  <input type="text" id="ret_cpfTrab" value="38945612800" maxlength="11" />
+                </div>
+                <div class="form-group">
+                  <label>Nome do Trabalhador</label>
+                  <input type="text" id="ret_nomeTrab" value="CARLOS EDUARDO DOS SANTOS" />
+                </div>
+                <div class="form-group">
+                  <label>Matrícula no eSocial <span class="xml-tag">&lt;matricula&gt;</span></label>
+                  <input type="text" id="ret_matricula" value="MAT-2024-0087" />
+                </div>
+                <div class="form-group">
+                  <label>Categoria do Trabalhador (Tabela 01) <span class="xml-tag">&lt;codCateg&gt;</span></label>
+                  <select id="ret_codCateg">
+                    <option value="101">101 - Empregado Geral (CLT)</option>
+                    <option value="102">102 - Empregado Rural</option>
+                    <option value="103">103 - Aprendiz</option>
+                    <option value="104">104 - Empregado Doméstico (SST facultativo)</option>
+                    <option value="111">111 - Empregado Contrato Intermitente</option>
+                    <option value="201">201 - Trabalhador Avulso Portuário</option>
+                    <option value="721">721 - Diretor não empregado com FGTS (TSVE)</option>
+                    <option value="901">901 - Estagiário (SST facultativo / sem obrigação)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Data de Admissão / Início TSVE <span class="xml-tag">&lt;dtAdm&gt;</span></label>
+                  <input type="date" id="ret_dtAdm" value="2024-03-10" />
+                </div>
+                <div class="form-group">
+                  <label>Data de Desligamento (se encerrado) <span class="xml-tag">&lt;dtDeslig&gt;</span></label>
+                  <input type="date" id="ret_dtDeslig" value="" />
+                </div>
+                <div class="form-group">
+                  <label>CBO do Cargo no S-2200/S-2300</label>
+                  <input type="text" id="ret_cbo" value="724315" maxlength="6" />
+                </div>
+              </div>
+            </fieldset>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-outline" onclick="copiarRetParaFormularios()">
+                📋 Copiar CPF, Matrícula e Inscrição do RET para os Formulários SST
+              </button>
+              <button class="btn btn-primary" onclick="salvarPreliminares()">
+                💾 Salvar Alterações no RET
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 1: EVENTO S-2210 — COMUNICAÇÃO DE ACIDENTE DE TRABALHO (CAT)      -->
+      <!-- ===================================================================== -->
+      <section id="tab-s2210" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>🚑 Evento S-2210 — Comunicação de Acidente de Trabalho (Leiaute S-1.3)</span>
+            <div>
+              <button class="btn btn-outline btn-sm" onclick="preencherExemploS2210()">✨ Preencher Exemplo Válido</button>
+              <button class="btn btn-outline btn-sm" onclick="limparForm('formS2210')">🧹 Limpar</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="formS2210" onsubmit="event.preventDefault(); transmitirS2210();">
+
+              <!-- ideEvento -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;ideEvento&gt; — Identificação do Evento</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Indicativo de Retificação <span class="req">*</span> <span class="xml-tag">&lt;indRetif&gt;</span></label>
+                    <select id="s2210_indRetif" onchange="toggleRecibo('s2210')">
+                      <option value="1">1 - Arquivo Original</option>
+                      <option value="2">2 - Arquivo de Retificação</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="s2210_recibo_wrap" style="display:none;">
+                    <label>Nº Recibo do Evento Retificado <span class="req">*</span> <span class="xml-tag">&lt;nrRecibo&gt;</span></label>
+                    <input type="text" id="s2210_nrRecibo" placeholder="Ex.: 1.1.0000000000123456789" />
+                  </div>
+                  <div class="form-group">
+                    <label>Processo de Emissão <span class="xml-tag">&lt;procEmi&gt;</span></label>
+                    <select id="s2210_procEmi">
+                      <option value="1">1 - Aplicativo do empregador</option>
+                      <option value="3">3 - Aplicativo governamental - Web Geral</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ideVinculo -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;ideVinculo&gt; — Identificação do Trabalhador e Vínculo</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>CPF do Trabalhador <span class="req">*</span> <span class="xml-tag">&lt;cpfTrab&gt;</span></label>
+                    <input type="text" id="s2210_cpfTrab" maxlength="11" placeholder="Somente 11 números" />
+                  </div>
+                  <div class="form-group">
+                    <label>Matrícula <span class="xml-tag">&lt;matricula&gt;</span></label>
+                    <input type="text" id="s2210_matricula" placeholder="Obrigatória se S-2200" />
+                  </div>
+                  <div class="form-group">
+                    <label>Código Categoria (se TSVE sem matrícula) <span class="xml-tag">&lt;codCateg&gt;</span></label>
+                    <input type="text" id="s2210_codCateg" maxlength="3" placeholder="Ex.: 721 (se sem matrícula)" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- cat -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;cat&gt; — Dados do Acidente de Trabalho ou Doença</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Data do Acidente <span class="req">*</span> <span class="xml-tag">&lt;dtAcid&gt;</span></label>
+                    <input type="date" id="s2210_dtAcid" />
+                  </div>
+                  <div class="form-group">
+                    <label>Tipo de Acidente <span class="req">*</span> <span class="xml-tag">&lt;tpAcid&gt;</span></label>
+                    <select id="s2210_tpAcid">
+                      <option value="1">1 - Típico</option>
+                      <option value="2">2 - Doença</option>
+                      <option value="3">3 - Trajeto</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Hora do Acidente (HHMM) <span class="xml-tag">&lt;hrAcid&gt;</span></label>
+                    <input type="text" id="s2210_hrAcid" maxlength="4" placeholder="Ex.: 1430 (Obrig. se Típico/Trajeto)" />
+                  </div>
+                  <div class="form-group">
+                    <label>Horas Trabalhadas antes do Acidente <span class="xml-tag">&lt;hrsTrabAntesAcid&gt;</span></label>
+                    <input type="text" id="s2210_hrsTrab" maxlength="4" placeholder="Ex.: 0530" />
+                  </div>
+                  <div class="form-group">
+                    <label>Tipo de CAT <span class="req">*</span> <span class="xml-tag">&lt;tpCat&gt;</span></label>
+                    <select id="s2210_tpCat" onchange="toggleCatOrigem()">
+                      <option value="1">1 - Inicial</option>
+                      <option value="2">2 - Reabertura</option>
+                      <option value="3">3 - Comunicação de Óbito</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Houve Óbito? <span class="req">*</span> <span class="xml-tag">&lt;indCatObito&gt;</span></label>
+                    <select id="s2210_indCatObito" onchange="toggleDataObito()">
+                      <option value="N">N - Não</option>
+                      <option value="S">S - Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="s2210_dtObito_wrap" style="display:none;">
+                    <label>Data do Óbito <span class="req">*</span> <span class="xml-tag">&lt;dtObito&gt;</span></label>
+                    <input type="date" id="s2210_dtObito" />
+                  </div>
+                  <div class="form-group">
+                    <label>Houve Comunicação à Autoridade Policial? <span class="req">*</span> <span class="xml-tag">&lt;indComunPolicia&gt;</span></label>
+                    <select id="s2210_indComunPolicia">
+                      <option value="N">N - Não</option>
+                      <option value="S">S - Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Iniciativa da CAT <span class="req">*</span> <span class="xml-tag">&lt;iniciatCAT&gt;</span></label>
+                    <select id="s2210_iniciatCAT">
+                      <option value="1">1 - Empregador</option>
+                      <option value="2">2 - Ordem Judicial</option>
+                      <option value="3">3 - Determinação de Órgão Fiscalizador</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="s2210_catOrigem_wrap" style="display:none;">
+                    <label>Recibo CAT Origem (Reabertura/Óbito) <span class="req">*</span> <span class="xml-tag">&lt;nrRecCatOrig&gt;</span></label>
+                    <input type="text" id="s2210_nrRecCatOrig" placeholder="Recibo da CAT Inicial" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data da Transmissão/Registro (Simulação de Prazo)</label>
+                    <input type="date" id="s2210_dtTransmissao" />
+                  </div>
+                  <div class="form-group full">
+                    <label>Observação / Descrição Complementar do Acidente <span class="xml-tag">&lt;obsCAT&gt;</span></label>
+                    <input type="text" id="s2210_obsCAT" placeholder="Descrição sucinta da ocorrência e circunstâncias" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- localAcidente -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;localAcidente&gt; — Local do Acidente</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Tipo de Local <span class="req">*</span> <span class="xml-tag">&lt;tpLocal&gt;</span></label>
+                    <select id="s2210_tpLocal">
+                      <option value="1">1 - Estabelecimento do empregador no Brasil</option>
+                      <option value="2">2 - Estabelecimento do empregador no Exterior</option>
+                      <option value="3">3 - Estabelecimento de terceiros onde presta serviços</option>
+                      <option value="4">4 - Via pública</option>
+                      <option value="5">5 - Área rural</option>
+                      <option value="6">6 - Embarcação</option>
+                      <option value="9">9 - Outros</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Especificação do Local <span class="req">*</span> <span class="xml-tag">&lt;dscLocal&gt;</span></label>
+                    <input type="text" id="s2210_dscLocal" placeholder="Ex.: Setor de Prensas - Galpão B" />
+                  </div>
+                  <div class="form-group">
+                    <label>Tipo Inscrição Local (CNPJ/CNO/CAEPF) <span class="xml-tag">&lt;tpInsc&gt;</span></label>
+                    <select id="s2210_local_tpInsc">
+                      <option value="1">1 - CNPJ</option>
+                      <option value="3">3 - CAEPF</option>
+                      <option value="4">4 - CNO</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Nº Inscrição do Local <span class="xml-tag">&lt;nrInsc&gt;</span></label>
+                    <input type="text" id="s2210_local_nrInsc" maxlength="14" placeholder="CNPJ/CNO/CAEPF do local" />
+                  </div>
+                  <div class="form-group">
+                    <label>Código Município IBGE (7 dígitos) <span class="xml-tag">&lt;codMunic&gt;</span></label>
+                    <input type="text" id="s2210_codMunic" maxlength="7" value="3550308" placeholder="Ex.: 3550308 (São Paulo)" />
+                  </div>
+                  <div class="form-group">
+                    <label>UF <span class="xml-tag">&lt;uf&gt;</span></label>
+                    <input type="text" id="s2210_uf" maxlength="2" value="SP" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- parteAtingida & agenteCausador & situacaoGeradora (Com Combobox Pesquisável) -->
+              <fieldset class="esocial-group">
+                <legend>Grupos &lt;parteAtingida&gt;, &lt;agenteCausador&gt; e Situação Geradora (Tabelas 13, 14, 15 e 16)</legend>
+                <div class="form-grid">
+                  <div class="form-group search-combo-wrap">
+                    <label>Parte do Corpo Atingida (Tabela 13) <span class="req">*</span> <span class="xml-tag">&lt;codParteAting&gt;</span></label>
+                    <input type="text" id="s2210_parteAting_search" autocomplete="off" placeholder="Digite código ou palavra-chave (ex.: mão, dedo, olho)..."
+                           oninput="filtrarTabela('TAB13', 's2210_parteAting_search', 's2210_parteAting_drop', 's2210_codParteAting')"
+                           onfocus="filtrarTabela('TAB13', 's2210_parteAting_search', 's2210_parteAting_drop', 's2210_codParteAting')" />
+                    <input type="hidden" id="s2210_codParteAting" />
+                    <div id="s2210_parteAting_drop" class="search-dropdown"></div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Lateralidade <span class="req">*</span> <span class="xml-tag">&lt;lateralidade&gt;</span></label>
+                    <select id="s2210_lateralidade">
+                      <option value="0">0 - Não aplicável</option>
+                      <option value="1">1 - Esquerda</option>
+                      <option value="2">2 - Direita</option>
+                      <option value="3">3 - Ambas</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group search-combo-wrap">
+                    <label>Agente Causador do Acidente (Tabelas 14/15) <span class="req">*</span> <span class="xml-tag">&lt;codAgntCausador&gt;</span></label>
+                    <input type="text" id="s2210_agente_search" autocomplete="off" placeholder="Digite código ou nome (ex.: prensa, escada, ruído)..."
+                           oninput="filtrarTabela('TAB14_15', 's2210_agente_search', 's2210_agente_drop', 's2210_codAgntCausador')"
+                           onfocus="filtrarTabela('TAB14_15', 's2210_agente_search', 's2210_agente_drop', 's2210_codAgntCausador')" />
+                    <input type="hidden" id="s2210_codAgntCausador" />
+                    <div id="s2210_agente_drop" class="search-dropdown"></div>
+                  </div>
+
+                  <div class="form-group search-combo-wrap">
+                    <label>Situação Geradora do Acidente (Tabela 15/16) <span class="req">*</span> <span class="xml-tag">&lt;codSitGeradora&gt;</span></label>
+                    <input type="text" id="s2210_sit_search" autocomplete="off" placeholder="Digite código ou situação (ex.: queda, impacto, corte)..."
+                           oninput="filtrarTabela('TAB16', 's2210_sit_search', 's2210_sit_drop', 's2210_codSitGeradora')"
+                           onfocus="filtrarTabela('TAB16', 's2210_sit_search', 's2210_sit_drop', 's2210_codSitGeradora')" />
+                    <input type="hidden" id="s2210_codSitGeradora" />
+                    <div id="s2210_sit_drop" class="search-dropdown"></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- atestado -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;atestado&gt; — Atestado Médico e Natureza da Lesão (Tabela 17)</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Data do Atendimento <span class="req">*</span> <span class="xml-tag">&lt;dtAtendimento&gt;</span></label>
+                    <input type="date" id="s2210_dtAtendimento" />
+                  </div>
+                  <div class="form-group">
+                    <label>Hora do Atendimento (HHMM) <span class="req">*</span> <span class="xml-tag">&lt;hrAtendimento&gt;</span></label>
+                    <input type="text" id="s2210_hrAtendimento" maxlength="4" placeholder="Ex.: 1510" />
+                  </div>
+                  <div class="form-group">
+                    <label>Houve Internação? <span class="req">*</span> <span class="xml-tag">&lt;indInternacao&gt;</span></label>
+                    <select id="s2210_indInternacao">
+                      <option value="N">N - Não</option>
+                      <option value="S">S - Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Duração Estimada Tratamento (dias) <span class="req">*</span> <span class="xml-tag">&lt;durTrat&gt;</span></label>
+                    <input type="number" id="s2210_durTrat" min="0" max="9999" value="15" />
+                  </div>
+                  <div class="form-group">
+                    <label>Indicativo de Afastamento <span class="req">*</span> <span class="xml-tag">&lt;indAfast&gt;</span></label>
+                    <select id="s2210_indAfast">
+                      <option value="S">S - Sim (Deverá afastar-se do trabalho)</option>
+                      <option value="N">N - Não</option>
+                    </select>
+                  </div>
+                  <div class="form-group search-combo-wrap">
+                    <label>Natureza da Lesão (Tabela 17) <span class="req">*</span> <span class="xml-tag">&lt;dscLesao&gt;</span></label>
+                    <input type="text" id="s2210_lesao_search" autocomplete="off" placeholder="Digite código ou lesão (ex.: fratura, corte, queimadura)..."
+                           oninput="filtrarTabela('TAB17', 's2210_lesao_search', 's2210_lesao_drop', 's2210_dscLesao')"
+                           onfocus="filtrarTabela('TAB17', 's2210_lesao_search', 's2210_lesao_drop', 's2210_dscLesao')" />
+                    <input type="hidden" id="s2210_dscLesao" />
+                    <div id="s2210_lesao_drop" class="search-dropdown"></div>
+                  </div>
+                  <div class="form-group">
+                    <label>CID-10 <span class="req">*</span> <span class="xml-tag">&lt;codCID&gt;</span></label>
+                    <input type="text" id="s2210_codCID" maxlength="4" placeholder="Ex.: S610" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nome do Médico Assistente <span class="req">*</span> <span class="xml-tag">&lt;nmEmit&gt;</span></label>
+                    <input type="text" id="s2210_nmEmit" placeholder="Dr(a). Nome Completo" />
+                  </div>
+                  <div class="form-group">
+                    <label>Órgão de Classe <span class="req">*</span> <span class="xml-tag">&lt;ideOC&gt;</span></label>
+                    <select id="s2210_ideOC">
+                      <option value="1">1 - CRM (Conselho Regional de Medicina)</option>
+                      <option value="2">2 - CRO (Conselho Regional de Odontologia)</option>
+                      <option value="3">3 - RMS (Registro Ministério da Saúde)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Nº Inscrição no Órgão (CRM/CRO/RMS) <span class="req">*</span> <span class="xml-tag">&lt;nrOC&gt;</span></label>
+                    <input type="text" id="s2210_nrOC" placeholder="Ex.: 145890" />
+                  </div>
+                  <div class="form-group">
+                    <label>UF do Órgão de Classe <span class="req">*</span> <span class="xml-tag">&lt;ufOC&gt;</span></label>
+                    <input type="text" id="s2210_ufOC" maxlength="2" value="SP" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">🚀 Assinar e Transmitir S-2210 ao Ambiente Nacional</button>
+                <button type="button" class="btn btn-outline" onclick="gerarPreviewXmlS2210()">📄 Visualizar XML S-2210</button>
+              </div>
+            </form>
+
+            <div id="retorno-s2210"></div>
+            <div id="xml-box-s2210" class="hidden" style="margin-top:12px;">
+              <strong style="font-size:12px;">XML Gerado (Leiaute S-1.3 — evtCAT):</strong>
+              <pre class="xml-viewer" id="xml-pre-s2210"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 2: EVENTO S-2220 — MONITORAMENTO DA SAÚDE DO TRABALHADOR (ASO)    -->
+      <!-- ===================================================================== -->
+      <section id="tab-s2220" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>🩺 Evento S-2220 — Monitoramento da Saúde do Trabalhador (ASO / NR-07)</span>
+            <div>
+              <button class="btn btn-outline btn-sm" onclick="preencherExemploS2220()">✨ Preencher Exemplo Válido</button>
+              <button class="btn btn-outline btn-sm" onclick="limparForm('formS2220')">🧹 Limpar</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="formS2220" onsubmit="event.preventDefault(); transmitirS2220();">
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;ideEvento&gt; & &lt;ideVinculo&gt;</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Indicativo de Retificação <span class="req">*</span> <span class="xml-tag">&lt;indRetif&gt;</span></label>
+                    <select id="s2220_indRetif" onchange="toggleRecibo('s2220')">
+                      <option value="1">1 - Arquivo Original</option>
+                      <option value="2">2 - Arquivo de Retificação</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="s2220_recibo_wrap" style="display:none;">
+                    <label>Nº Recibo Retificado <span class="req">*</span> <span class="xml-tag">&lt;nrRecibo&gt;</span></label>
+                    <input type="text" id="s2220_nrRecibo" />
+                  </div>
+                  <div class="form-group">
+                    <label>CPF do Trabalhador <span class="req">*</span> <span class="xml-tag">&lt;cpfTrab&gt;</span></label>
+                    <input type="text" id="s2220_cpfTrab" maxlength="11" />
+                  </div>
+                  <div class="form-group">
+                    <label>Matrícula <span class="xml-tag">&lt;matricula&gt;</span></label>
+                    <input type="text" id="s2220_matricula" />
+                  </div>
+                  <div class="form-group">
+                    <label>Código Categoria (se TSVE sem matrícula) <span class="xml-tag">&lt;codCateg&gt;</span></label>
+                    <input type="text" id="s2220_codCateg" maxlength="3" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data da Transmissão (Simulação de Prazo)</label>
+                    <input type="date" id="s2220_dtTransmissao" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;exMedOcup&gt; / &lt;aso&gt; — Atestado de Saúde Ocupacional</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Tipo de Exame Ocupacional <span class="req">*</span> <span class="xml-tag">&lt;tpExameOcup&gt;</span></label>
+                    <select id="s2220_tpExameOcup">
+                      <option value="0">0 - Exame médico admissional</option>
+                      <option value="1">1 - Exame médico periódico (NR-07)</option>
+                      <option value="2">2 - Exame médico de retorno ao trabalho</option>
+                      <option value="3">3 - Exame médico de mudança de riscos ocupacionais</option>
+                      <option value="4">4 - Exame médico de monitoração pontual</option>
+                      <option value="9">9 - Exame médico demissional</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Data de Emissão do ASO <span class="req">*</span> <span class="xml-tag">&lt;dtAso&gt;</span></label>
+                    <input type="date" id="s2220_dtAso" />
+                  </div>
+                  <div class="form-group">
+                    <label>Resultado do ASO <span class="req">*</span> <span class="xml-tag">&lt;resAso&gt;</span></label>
+                    <select id="s2220_resAso">
+                      <option value="1">1 - Apto</option>
+                      <option value="2">2 - Inapto</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Grupo Repetível: Exames Complementares (Tabela 27) -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;exame&gt; (1 a 99 ocorrências) — Avaliações Clínicas e Complementares (Tabela 27)</legend>
+                <div id="lista-exames-s2220"></div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="adicionarExameS2220()">
+                  ➕ Adicionar Exame / Avaliação Clínica (Tabela 27)
+                </button>
+              </fieldset>
+
+              <!-- Médico Emitente do ASO & Responsável PCMSO -->
+              <fieldset class="esocial-group">
+                <legend>Grupos &lt;medico&gt; (Emitente do ASO) e &lt;respMonit&gt; (Médico Responsável pelo PCMSO)</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Nome Médico Emitente ASO <span class="req">*</span> <span class="xml-tag">&lt;nmMed&gt;</span></label>
+                    <input type="text" id="s2220_nmMed" placeholder="Dr(a). Médico Examinador" />
+                  </div>
+                  <div class="form-group">
+                    <label>CRM Médico Emitente <span class="req">*</span> <span class="xml-tag">&lt;nrCRM&gt;</span></label>
+                    <input type="text" id="s2220_nrCRM" placeholder="Ex.: 98765" />
+                  </div>
+                  <div class="form-group">
+                    <label>UF CRM Emitente <span class="req">*</span> <span class="xml-tag">&lt;ufCRM&gt;</span></label>
+                    <input type="text" id="s2220_ufCRM" maxlength="2" value="SP" />
+                  </div>
+                  <div class="form-group">
+                    <label>CPF Médico Resp. PCMSO <span class="xml-tag">&lt;cpfResp&gt;</span></label>
+                    <input type="text" id="s2220_cpfResp" maxlength="11" placeholder="Opcional se inexistente" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nome Médico Resp. PCMSO <span class="req">*</span> <span class="xml-tag">&lt;nmResp&gt;</span></label>
+                    <input type="text" id="s2220_nmResp" placeholder="Dr(a). Coordenador PCMSO" />
+                  </div>
+                  <div class="form-group">
+                    <label>CRM + UF Médico Resp. PCMSO <span class="req">*</span> <span class="xml-tag">&lt;nrCRM&gt; / &lt;ufCRM&gt;</span></label>
+                    <div style="display:flex; gap:6px;">
+                      <input type="text" id="s2220_respCRM" placeholder="CRM" />
+                      <input type="text" id="s2220_respUF" maxlength="2" value="SP" style="width:65px;" />
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">🚀 Assinar e Transmitir S-2220 ao Ambiente Nacional</button>
+                <button type="button" class="btn btn-outline" onclick="gerarPreviewXmlS2220()">📄 Visualizar XML S-2220</button>
+              </div>
+            </form>
+
+            <div id="retorno-s2220"></div>
+            <div id="xml-box-s2220" class="hidden" style="margin-top:12px;">
+              <strong style="font-size:12px;">XML Gerado (Leiaute S-1.3 — evtMonit):</strong>
+              <pre class="xml-viewer" id="xml-pre-s2220"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 3: EVENTO S-2240 — CONDIÇÕES AMBIENTAIS DO TRABALHO (AGENTES)     -->
+      <!-- ===================================================================== -->
+      <section id="tab-s2240" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>☣️ Evento S-2240 — Condições Ambientais do Trabalho - Agentes Nocivos (Tabela 24)</span>
+            <div>
+              <button class="btn btn-outline btn-sm" onclick="preencherExemploS2240()">✨ Preencher Exemplo Válido</button>
+              <button class="btn btn-outline btn-sm" onclick="limparForm('formS2240')">🧹 Limpar</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="formS2240" onsubmit="event.preventDefault(); transmitirS2240();">
+              <fieldset class="esocial-group">
+                <legend>Grupos &lt;ideEvento&gt;, &lt;ideVinculo&gt; e &lt;infoExpRisco&gt; — Início da Condição Ambiental</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Indicativo de Retificação <span class="req">*</span> <span class="xml-tag">&lt;indRetif&gt;</span></label>
+                    <select id="s2240_indRetif" onchange="toggleRecibo('s2240')">
+                      <option value="1">1 - Arquivo Original</option>
+                      <option value="2">2 - Arquivo de Retificação</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="s2240_recibo_wrap" style="display:none;">
+                    <label>Nº Recibo Retificado <span class="req">*</span> <span class="xml-tag">&lt;nrRecibo&gt;</span></label>
+                    <input type="text" id="s2240_nrRecibo" />
+                  </div>
+                  <div class="form-group">
+                    <label>CPF do Trabalhador <span class="req">*</span> <span class="xml-tag">&lt;cpfTrab&gt;</span></label>
+                    <input type="text" id="s2240_cpfTrab" maxlength="11" />
+                  </div>
+                  <div class="form-group">
+                    <label>Matrícula <span class="xml-tag">&lt;matricula&gt;</span></label>
+                    <input type="text" id="s2240_matricula" />
+                  </div>
+                  <div class="form-group">
+                    <label>Código Categoria (se TSVE sem matrícula) <span class="xml-tag">&lt;codCateg&gt;</span></label>
+                    <input type="text" id="s2240_codCateg" maxlength="3" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data de Início da Condição <span class="req">*</span> <span class="xml-tag">&lt;dtIniCondicao&gt;</span></label>
+                    <input type="date" id="s2240_dtIniCondicao" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data de Fim da Condição (se encerrada) <span class="xml-tag">&lt;dtFimCondicao&gt;</span></label>
+                    <input type="date" id="s2240_dtFimCondicao" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data da Transmissão (Simulação de Prazo)</label>
+                    <input type="date" id="s2240_dtTransmissao" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- infoAmb -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;infoAmb&gt; — Informações Relativas ao Ambiente de Trabalho</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>Local do Ambiente <span class="req">*</span> <span class="xml-tag">&lt;localAmb&gt;</span></label>
+                    <select id="s2240_localAmb">
+                      <option value="1">1 - Estabelecimento do próprio empregador</option>
+                      <option value="2">2 - Estabelecimento de terceiros</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Descrição do Setor / Ambiente <span class="req">*</span> <span class="xml-tag">&lt;dscSetor&gt;</span></label>
+                    <input type="text" id="s2240_dscSetor" placeholder="Ex.: Linha de Soldagem MIG/MAG - Galpão 2" />
+                  </div>
+                  <div class="form-group">
+                    <label>Tipo Inscrição Ambiente <span class="req">*</span> <span class="xml-tag">&lt;tpInsc&gt;</span></label>
+                    <select id="s2240_amb_tpInsc">
+                      <option value="1">1 - CNPJ</option>
+                      <option value="3">3 - CAEPF</option>
+                      <option value="4">4 - CNO</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Nº Inscrição do Ambiente <span class="req">*</span> <span class="xml-tag">&lt;nrInsc&gt;</span></label>
+                    <input type="text" id="s2240_amb_nrInsc" maxlength="14" />
+                  </div>
+                  <div class="form-group full">
+                    <label>Descrição das Atividades Desempenhadas <span class="req">*</span> <span class="xml-tag">&lt;dscAtivDes&gt;</span></label>
+                    <textarea id="s2240_dscAtivDes" rows="2" placeholder="Descreva minuciosamente as atividades efetivamente exercidas pelo trabalhador no setor..."></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Grupo Repetível: Agentes Nocivos (Tabela 24) + EPC / EPI -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;agNoc&gt; (1 a 999 ocorrências) — Agentes Nocivos (Tabela 24), Intensidade, EPC e EPI</legend>
+                <div id="lista-agentes-s2240"></div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="adicionarAgenteS2240()">
+                  ➕ Adicionar Agente Nocivo (Tabela 24)
+                </button>
+              </fieldset>
+
+              <!-- Responsável pelos Registros Ambientais (LTCAT) -->
+              <fieldset class="esocial-group">
+                <legend>Grupo &lt;respReg&gt; (1 a 9 ocorrências) — Responsável pelos Registros Ambientais (Eng. Seg. Trabalho / Méd. Trabalho)</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>CPF do Responsável Técnico <span class="req">*</span> <span class="xml-tag">&lt;cpfResp&gt;</span></label>
+                    <input type="text" id="s2240_cpfResp" maxlength="11" placeholder="11 números" />
+                  </div>
+                  <div class="form-group">
+                    <label>Órgão de Classe <span class="req">*</span> <span class="xml-tag">&lt;ideOC&gt;</span></label>
+                    <select id="s2240_ideOC">
+                      <option value="4">4 - CREA (Conselho Regional de Engenharia e Agronomia)</option>
+                      <option value="1">1 - CRM (Conselho Regional de Medicina)</option>
+                      <option value="9">9 - Outros</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Nº Inscrição Órgão Classe + UF <span class="req">*</span> <span class="xml-tag">&lt;nrOC&gt; / &lt;ufOC&gt;</span></label>
+                    <div style="display:flex; gap:6px;">
+                      <input type="text" id="s2240_nrOC" placeholder="Ex.: 5069123456" />
+                      <input type="text" id="s2240_ufOC" maxlength="2" value="SP" style="width:65px;" />
+                    </div>
+                  </div>
+                  <div class="form-group full">
+                    <label>Observações Complementares dos Registros Ambientais <span class="xml-tag">&lt;obsCompl&gt;</span></label>
+                    <input type="text" id="s2240_obsCompl" placeholder="Ex.: Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) rev. 2026" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">🚀 Assinar e Transmitir S-2240 ao Ambiente Nacional</button>
+                <button type="button" class="btn btn-outline" onclick="gerarPreviewXmlS2240()">📄 Visualizar XML S-2240</button>
+              </div>
+            </form>
+
+            <div id="retorno-s2240"></div>
+            <div id="xml-box-s2240" class="hidden" style="margin-top:12px;">
+              <strong style="font-size:12px;">XML Gerado (Leiaute S-1.3 — evtExpRisco):</strong>
+              <pre class="xml-viewer" id="xml-pre-s2240"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 4: EVENTO S-2230 (OPTATIVO) — AFASTAMENTO TEMPORÁRIO              -->
+      <!-- ===================================================================== -->
+      <section id="tab-s2230" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>🏥 Evento S-2230 (Optativo) — Afastamento Temporário (Tabela 18 / Vínculo com CAT)</span>
+            <button class="btn btn-outline btn-sm" onclick="preencherExemploS2230()">✨ Preencher Exemplo</button>
+          </div>
+          <div class="card-body">
+            <form id="formS2230" onsubmit="event.preventDefault(); transmitirS2230();">
+              <fieldset class="esocial-group">
+                <legend>Identificação e Motivo do Afastamento (Tabela 18)</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>CPF do Trabalhador <span class="req">*</span></label>
+                    <input type="text" id="s2230_cpfTrab" maxlength="11" />
+                  </div>
+                  <div class="form-group">
+                    <label>Matrícula <span class="req">*</span></label>
+                    <input type="text" id="s2230_matricula" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data de Início do Afastamento <span class="req">*</span> <span class="xml-tag">&lt;dtIniAfast&gt;</span></label>
+                    <input type="date" id="s2230_dtIniAfast" />
+                  </div>
+                  <div class="form-group">
+                    <label>Código Motivo Afastamento (Tabela 18) <span class="req">*</span> <span class="xml-tag">&lt;codMotAfast&gt;</span></label>
+                    <select id="s2230_codMotAfast">
+                      <option value="01">01 - Acidente/Doença do trabalho</option>
+                      <option value="03">03 - Acidente/Doença não relacionada ao trabalho</option>
+                      <option value="15">15 - Férias</option>
+                      <option value="17">17 - Licença maternidade</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Informações do Mesmo Motivo (60 dias)? <span class="xml-tag">&lt;infoMesmoMtv&gt;</span></label>
+                    <select id="s2230_infoMesmoMtv">
+                      <option value="N">N - Não</option>
+                      <option value="S">S - Sim</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Tipo de Acidente de Trânsito <span class="xml-tag">&lt;tpAcidTransito&gt;</span></label>
+                    <select id="s2230_tpAcidTransito">
+                      <option value="">Não se aplica</option>
+                      <option value="1">1 - Atropelamento</option>
+                      <option value="2">2 - Colisão</option>
+                      <option value="3">3 - Outros</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Data de Término do Afastamento (se já encerrado) <span class="xml-tag">&lt;dtTermAfast&gt;</span></label>
+                    <input type="date" id="s2230_dtTermAfast" />
+                  </div>
+                </div>
+              </fieldset>
+              <button type="submit" class="btn btn-primary">🚀 Transmitir S-2230</button>
+            </form>
+            <div id="retorno-s2230"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 5: EVENTO S-2221 (OPTATIVO) — EXAME TOXICOLÓGICO DO MOTORISTA     -->
+      <!-- ===================================================================== -->
+      <section id="tab-s2221" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>🚛 Evento S-2221 (Optativo) — Exame Toxicológico do Motorista Profissional Empregado</span>
+            <button class="btn btn-outline btn-sm" onclick="preencherExemploS2221()">✨ Preencher Exemplo</button>
+          </div>
+          <div class="card-body">
+            <form id="formS2221" onsubmit="event.preventDefault(); transmitirS2221();">
+              <fieldset class="esocial-group">
+                <legend>Dados do Exame Toxicológico (CBO Motorista - Lei 13.103 / CLT Art. 168 §6º)</legend>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label>CPF do Trabalhador <span class="req">*</span></label>
+                    <input type="text" id="s2221_cpfTrab" maxlength="11" />
+                  </div>
+                  <div class="form-group">
+                    <label>Matrícula <span class="req">*</span></label>
+                    <input type="text" id="s2221_matricula" />
+                  </div>
+                  <div class="form-group">
+                    <label>Data da Coleta da Amostra <span class="req">*</span> <span class="xml-tag">&lt;dtExame&gt;</span></label>
+                    <input type="date" id="s2221_dtExame" />
+                  </div>
+                  <div class="form-group">
+                    <label>CNPJ do Laboratório Credenciado <span class="req">*</span> <span class="xml-tag">&lt;cnpjLab&gt;</span></label>
+                    <input type="text" id="s2221_cnpjLab" maxlength="14" placeholder="14 dígitos" />
+                  </div>
+                  <div class="form-group">
+                    <label>Código Sequencial do Exame Toxicológico <span class="req">*</span> <span class="xml-tag">&lt;codSeqExame&gt;</span></label>
+                    <input type="text" id="s2221_codSeqExame" maxlength="11" placeholder="Ex.: AA123456789" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nome e CRM/UF do Médico Revisor <span class="req">*</span></label>
+                    <input type="text" id="s2221_medico" placeholder="Dr. Marcos Lima - CRM 112233/SP" />
+                  </div>
+                </div>
+              </fieldset>
+              <button type="submit" class="btn btn-primary">🚀 Transmitir S-2221</button>
+            </form>
+            <div id="retorno-s2221"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 6: EVENTO S-3000 (OPTATIVO) — EXCLUSÃO DE EVENTOS                 -->
+      <!-- ===================================================================== -->
+      <section id="tab-s3000" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>🗑️ Evento S-3000 (Optativo) — Exclusão de Eventos Transmitidos Indevidamente</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+              Use o <strong>S-3000</strong> para tornar sem efeito um evento de SST (S-2210, S-2220, S-2240, S-2230 ou S-2221) transmitido anteriormente nesta sessão. Selecione um recibo válido abaixo ou digite manualmente:
+            </p>
+            <div id="lista-recibos-ativos" style="margin-bottom:12px;"></div>
+            <form id="formS3000" onsubmit="event.preventDefault(); transmitirS3000();">
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label>Tipo de Evento a Excluir <span class="req">*</span> <span class="xml-tag">&lt;tpEvento&gt;</span></label>
+                  <select id="s3000_tpEvento">
+                    <option value="S-2210">S-2210 - CAT</option>
+                    <option value="S-2220">S-2220 - Monitoramento Saúde</option>
+                    <option value="S-2240">S-2240 - Agentes Nocivos</option>
+                    <option value="S-2230">S-2230 - Afastamento</option>
+                    <option value="S-2221">S-2221 - Toxicológico</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Nº do Recibo do Evento a Excluir <span class="req">*</span> <span class="xml-tag">&lt;nrRecEvt&gt;</span></label>
+                  <input type="text" id="s3000_nrRecEvt" placeholder="Cole o recibo gerado" />
+                </div>
+                <div class="form-group">
+                  <label>CPF do Trabalhador <span class="req">*</span> <span class="xml-tag">&lt;cpfTrab&gt;</span></label>
+                  <input type="text" id="s3000_cpfTrab" maxlength="11" />
+                </div>
+              </div>
+              <div style="margin-top:12px;">
+                <button type="submit" class="btn btn-danger">🗑️ Transmitir Exclusão (S-3000)</button>
+              </div>
+            </form>
+            <div id="retorno-s3000"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- ABA 7: HISTÓRICO E RELATÓRIO DE DESEMPENHO EM PDF                     -->
+      <!-- ===================================================================== -->
+      <section id="tab-relatorio" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <span>📊 Relatório Acadêmico de Transmissões e Diagnóstico SST (eSocial S-1.3)</span>
+            <div class="no-print">
+              <button class="btn btn-success btn-sm" onclick="imprimirRelatorioPDF()">🖨️ Gerar / Salvar Relatório em PDF</button>
+            </div>
+          </div>
+          <div class="card-body" id="area-relatorio-pdf">
+            <div style="border-bottom:2px solid var(--esocial-navy); padding-bottom:10px; margin-bottom:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h2 style="font-size:16px; color:var(--esocial-navy);">COMPROVANTE DE SIMULAÇÃO ACADÊMICA — eSOCIAL SST (S-1.3)</h2>
+                <p style="font-size:12px; color:var(--text-muted);">Projeto Didático: Prof. Thiago Moreno (GitHub: ThiagoArjonaMoreno) • Base: MOS S-1.3 (NO 11.2026)</p>
+              </div>
+              <div style="text-align:right; font-size:12px;">
+                <div><strong>Aluno(a):</strong> <span id="pdf_nomeAluno">Estudante</span></div>
+                <div><strong>Turma/Curso:</strong> <span id="pdf_turmaAluno">Não informada</span></div>
+                <div><strong>Data/Hora Emissão:</strong> <span id="pdf_dataHora"></span></div>
+              </div>
+            </div>
+
+            <!-- Resumo Quantitativo -->
+            <div class="form-grid-3" style="margin-bottom:16px;">
+              <div style="background:#f0f6ff; border:1px solid #bfdbfe; border-radius:5px; padding:10px;">
+                <div style="font-size:11px; color:#1e40af; font-weight:700;">TOTAL DE TRANSMISSÕES</div>
+                <div style="font-size:22px; font-weight:800; color:var(--esocial-navy);" id="stat_total">0</div>
+              </div>
+              <div style="background:#e3f5e6; border:1px solid #a7f3d0; border-radius:5px; padding:10px;">
+                <div style="font-size:11px; color:#065f46; font-weight:700;">TRANSMISSÕES AUTORIZADAS (201)</div>
+                <div style="font-size:22px; font-weight:800; color:var(--esocial-teal);" id="stat_sucesso">0</div>
+              </div>
+              <div style="background:#ffe3e3; border:1px solid #fecaca; border-radius:5px; padding:10px;">
+                <div style="font-size:11px; color:#991b1b; font-weight:700;">REJEIÇÕES / BLOQUEIOS RET (401)</div>
+                <div style="font-size:22px; font-weight:800; color:var(--esocial-red);" id="stat_erros">0</div>
+              </div>
+            </div>
+
+            <h3 style="font-size:13.5px; color:var(--esocial-navy); margin-bottom:8px;">1. Log Cronológico de Eventos Processados</h3>
+            <div id="tabela-historico-container" style="margin-bottom:16px;">
+              <p style="font-size:12px; color:var(--text-muted);">Nenhuma transmissão realizada até o momento.</p>
+            </div>
+
+            <h3 style="font-size:13.5px; color:var(--esocial-navy); margin-bottom:8px;">2. Orientações Técnicas e Pedagógicas para Evitar Erros no eSocial SST</h3>
+            <div id="orientacoes-pdf-box" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:5px; padding:12px; font-size:12px; line-height:1.6;">
+              <!-- Gerado dinamicamente conforme os acertos e erros do aluno -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SCRIPT DO MOTOR DE VALIDAÇÃO eSOCIAL S-1.3 (PROF. THIAGO MORENO + GEMINI) -->
+  <!-- ========================================================================= -->
+  <script>
+    /**
+     * Simulador Acadêmico eSocial Web SST (Leiaute S-1.3 / MOS até NO 11.2026)
+     * Ideia Original e Especificação Pedagógica: Prof. Thiago Moreno (ThiagoArjonaMoreno)
+     * Implementação e Motor de Regras: Prof. Thiago Moreno & Gemini (Google)
+     */
+
+    // =========================================================================
+    // 1. TABELAS PADRONIZADAS DO eSOCIAL (AMOSTRA REPRESENTATIVA REAL S-1.3)
+    // =========================================================================
+    const TABELAS_ESOCIAL = {
+      // Tabela 13 - Parte do Corpo Atingida
+      TAB13: [
+        { cod: "753010000", desc: "Olho (inclusive nervo ótico e visão)" },
+        { cod: "753050000", desc: "Ouvido (interno e externo)" },
+        { cod: "754010000", desc: "Face, partes múltiplas" },
+        { cod: "755010000", desc: "Pescoço" },
+        { cod: "756010000", desc: "Ombro" },
+        { cod: "756030000", desc: "Braço (entre o punho e o ombro)" },
+        { cod: "756050000", desc: "Cotovelo" },
+        { cod: "756070000", desc: "Antebraço (entre o punho e o cotovelo)" },
+        { cod: "756090000", desc: "Punho" },
+        { cod: "756110000", desc: "Mão (exceto punho ou dedos)" },
+        { cod: "756130000", desc: "Dedo" },
+        { cod: "757010000", desc: "Tórax (inclusive órgãos internos)" },
+        { cod: "757030000", desc: "Dorso (inclusive músculos dorsais, coluna e medula espinhal)" },
+        { cod: "757050000", desc: "Abdome (inclusive órgãos internos)" },
+        { cod: "758010000", desc: "Quadril (inclusive pelve, órgãos pélvicos e nádegas)" },
+        { cod: "758030000", desc: "Coxa" },
+        { cod: "758050000", desc: "Joelho" },
+        { cod: "758070000", desc: "Perna (entre o tornozelo e a pelve)" },
+        { cod: "758090000", desc: "Tornozelo" },
+        { cod: "758110000", desc: "Pé (exceto artelhos)" },
+        { cod: "759000000", desc: "Partes múltiplas - aplica-se quando mais de uma parte importante do corpo for afetada" }
+      ],
+      // Tabelas 14 e 15 - Agente Causador do Acidente de Trabalho / Doença
+      TAB14_15: [
+        { cod: "302010200", desc: "Prensa mecânica, hidráulica ou pneumática" },
+        { cod: "302010500", desc: "Serra circular / serra de fita" },
+        { cod: "302010900", desc: "Torno mecânico / fresadora" },
+        { cod: "303010100", desc: "Ferramenta manual sem força motriz (martelo, chave, faca)" },
+        { cod: "303020100", desc: "Ferramenta portátil com força motriz (esmerilhadeira, furadeira)" },
+        { cod: "304010100", desc: "Veículo rodoviário motorizado (automóvel, caminhão, motocicleta)" },
+        { cod: "304020100", desc: "Empilhadeira / veículo industrial de movimentação de carga" },
+        { cod: "305010100", desc: "Escada móvel ou fixada" },
+        { cod: "305020100", desc: "Andaime, plataforma ou estrutura elevada" },
+        { cod: "305030100", desc: "Piso, passarela ou superfície de trabalho escorregadia/irregular" },
+        { cod: "306010100", desc: "Energia elétrica (condutor, painel, arco elétrico)" },
+        { cod: "307010100", desc: "Substância química corrosiva, tóxica ou irritante" },
+        { cod: "308010100", desc: "Ruído contínuo ou de impacto" },
+        { cod: "309010100", desc: "Agente biológico (vírus, bactérias, fungos, material perfurocortante contaminado)" },
+        { cod: "310010100", desc: "Esforço excessivo ao erguer, empurrar ou puxar objeto" }
+      ],
+      // Tabela 16 - Situação Geradora do Acidente de Trabalho
+      TAB16: [
+        { cod: "200010100", desc: "Impacto de pessoa contra objeto parado" },
+        { cod: "200010200", desc: "Impacto de pessoa contra objeto em movimento" },
+        { cod: "200020100", desc: "Impacto sofrido por pessoa de objeto que cai" },
+        { cod: "200030100", desc: "Queda de pessoa com diferença de nível (andaime, escada, telhado)" },
+        { cod: "200040100", desc: "Queda de pessoa em mesmo nível (escorregão, tropeço)" },
+        { cod: "200050100", desc: "Aprisionamento em, sob ou entre objetos / partes móveis de máquina" },
+        { cod: "200060100", desc: "Atrito ou abrasão por manusear objeto ou ferramenta" },
+        { cod: "200070100", desc: "Reação do corpo a seus movimentos (torção, distensão)" },
+        { cod: "200080100", desc: "Esforço excessivo ao manusear peso" },
+        { cod: "200090100", desc: "Exposição a energia elétrica (choque elétrico)" },
+        { cod: "200100100", desc: "Exposição a temperaturas extremas (calor/frio)" },
+        { cod: "200110100", desc: "Inalação, ingestão ou absorção de substância nociva" },
+        { cod: "200120100", desc: "Atropelamento ou colisão envolvendo veículo em trânsito" }
+      ],
+      // Tabela 17 - Descrição da Natureza da Lesão
+      TAB17: [
+        { cod: "702005000", desc: "Escoriação, abrasão (ferimento superficial)" },
+        { cod: "702010000", desc: "Corte, laceração, ferida contusa, punctura (ferida aberta)" },
+        { cod: "702015000", desc: "Contusão, esmagamento (superfície cutânea intacta)" },
+        { cod: "702020000", desc: "Queimadura ou escaldadura - efeito de temperatura elevada" },
+        { cod: "702025000", desc: "Queimadura química (lesão de tecido provocada por substância corrosiva)" },
+        { cod: "702035000", desc: "Fratura" },
+        { cod: "702040000", desc: "Amputação ou enucleação" },
+        { cod: "702045000", desc: "Luxação" },
+        { cod: "702050000", desc: "Distensão, torção" },
+        { cod: "702055000", desc: "Concussão cerebral" },
+        { cod: "702065000", desc: "Choque elétrico e eletroplessão (eletrocussão)" },
+        { cod: "702070000", desc: "Intoxicação aguda / envenenamento" },
+        { cod: "702080000", desc: "Perda ou diminuição da audição (PAIR)" },
+        { cod: "702090000", desc: "Lesões múltiplas" }
+      ],
+      // Tabela 27 - Procedimentos Diagnósticos (Exames S-2220)
+      TAB27: [
+        { cod: "0295", desc: "Avaliação clínica ocupacional (Anamnese e exame físico) — Obrigatória no ASO" },
+        { cod: "0281", desc: "Audiometria tonal ocupacional" },
+        { cod: "0583", desc: "Espirometria / Prova de função pulmonar" },
+        { cod: "1057", desc: "Radiografia de tórax (Padrão OIT)" },
+        { cod: "0710", desc: "Hemograma completo com contagem de plaquetas" },
+        { cod: "0665", desc: "Glicemia em jejum" },
+        { cod: "0534", desc: "Eletrocardiograma (ECG)" },
+        { cod: "0538", desc: "Eletroencefalograma (EEG)" },
+        { cod: "0110", desc: "Acuidade visual / Exame oftalmológico" },
+        { cod: "0042", desc: "Ácido hipúrico urinário (indicador biológico tolueno)" },
+        { cod: "0046", desc: "Ácido metil-hipúrico urinário (indicador biológico xileno)" },
+        { cod: "0288", desc: "Avaliação psicossocial (Trabalho em altura / Espaço confinado)" }
+      ],
+      // Tabela 24 - Agentes Nocivos e Atividades - Aposentadoria Especial (S-2240)
+      TAB24: [
+        { cod: "09.01.001", desc: "Ausência de agente nocivo ou de atividades previstas no Anexo IV do Decreto 3.048/1999", tipo: "N" },
+        { cod: "02.01.014", desc: "Ruído contínuo ou intermitente superior aos limites de tolerância (Físico)", tipo: "Q" },
+        { cod: "02.01.001", desc: "Ar comprimido / Trabalhos sob condições hiperbáricas (Físico)", tipo: "L" },
+        { cod: "02.01.005", desc: "Radiações ionizantes - Raios X, substâncias radioativas (Físico)", tipo: "L" },
+        { cod: "02.01.011", desc: "Temperaturas anormais - Calor acima dos limites de tolerância (Físico)", tipo: "Q" },
+        { cod: "02.01.015", desc: "Vibrações de corpo inteiro (VCI) ou mãos e braços (VMB) (Físico)", tipo: "Q" },
+        { cod: "01.03.001", desc: "Benzeno e seus compostos tóxicos (Químico)", tipo: "L" },
+        { cod: "01.05.001", desc: "Chumbo e seus compostos tóxicos (Químico)", tipo: "L" },
+        { cod: "01.09.001", desc: "Cromo e seus compostos tóxicos (Químico)", tipo: "L" },
+        { cod: "01.13.001", desc: "Hidrocarbonetos aromáticos / Óleos minerais (Químico)", tipo: "L" },
+        { cod: "01.18.001", desc: "Sílica livre cristalizada (Poeira mineral - Químico)", tipo: "Q" },
+        { cod: "01.19.001", desc: "Fumos metálicos de soldagem / Manganês e compostos (Químico)", tipo: "Q" },
+        { cod: "03.01.001", desc: "Micro-organismos e parasitas infectocontagiosos vivos e suas toxinas (Biológico)", tipo: "L" },
+        { cod: "05.01.001", desc: "Associação de agentes físicos, químicos e/ou biológicos", tipo: "L" }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL DO SIMULADOR (RET + HISTÓRICO + RECIBOS TRANSMITIDOS)
+    // =========================================================================
+    const estadoRET = {
+      s1000Status: "ATIVO",
+      tpInsc: "1",
+      nrInsc: "12345678000199",
+      razaoSocial: "METALÚRGICA SÃO PAULO LTDA",
+      iniValid: "2021-01",
+      s1005Status: "ATIVO",
+      estabInsc: "12345678000199",
+      codLotacao: "LOT-FAB-01",
+      trabStatus: "S2200_ATIVO",
+      cpfTrab: "38945612800",
+      nomeTrab: "CARLOS EDUARDO DOS SANTOS",
+      matricula: "MAT-2024-0087",
+      codCateg: "101",
+      dtAdm: "2024-03-10",
+      dtDeslig: "",
+      cbo: "724315",
+      armadilhaAtiva: null
+    };
+
+    const historicoTransmissoes = [];
+    const recibosAtivos = [];
+
+    function mostrarNotificacao(mensagem) {
+      const banner = document.getElementById("toast-notificacao");
+      const texto = document.getElementById("toast-texto");
+      if (!banner || !texto) return;
+      texto.textContent = mensagem;
+      banner.classList.remove("hidden");
+    }
+
+    function esconderNotificacao() {
+      const banner = document.getElementById("toast-notificacao");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    function gerarIdEventoXml(seqPadrao) {
+      const stamp = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+      const rand = String(Math.floor(10000 + Math.random() * 89999));
+      const cnpj = (estadoRET.nrInsc || "12345678000199").padEnd(14, "0").slice(0, 14);
+      return `ID${estadoRET.tpInsc || "1"}${cnpj}${stamp}${rand || seqPadrao}`;
+    }
+
+    // =========================================================================
+    // 3. INICIALIZAÇÃO E NAVEGAÇÃO ENTRE ABAS
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      atualizarResumoRetSidebar();
+      adicionarExameS2220("0295", "Avaliação clínica ocupacional (Anamnese e exame físico) — Obrigatória no ASO");
+      adicionarAgenteS2240("02.01.014", "Ruído contínuo ou intermitente superior aos limites de tolerância (Físico)");
+      copiarRetParaFormularios();
+      atualizarRelatorioPDF();
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-combo-wrap")) {
+          document.querySelectorAll(".search-dropdown").forEach(d => d.classList.remove("open"));
+        }
+      });
+    });
+
+    function abrirTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.remove("hidden");
+      const btn = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+      if (btn) btn.classList.add("active");
+      if (tabId === "tab-relatorio") atualizarRelatorioPDF();
+      if (tabId === "tab-s3000") atualizarListaRecibosS3000();
+    }
+
+    function toggleRecibo(prefixo) {
+      const val = document.getElementById(`${prefixo}_indRetif`).value;
+      document.getElementById(`${prefixo}_recibo_wrap`).style.display = val === "2" ? "" : "none";
+    }
+
+    function toggleCatOrigem() {
+      const tp = document.getElementById("s2210_tpCat").value;
+      document.getElementById("s2210_catOrigem_wrap").style.display = (tp === "2" || tp === "3") ? "" : "none";
+    }
+
+    function toggleDataObito() {
+      const ob = document.getElementById("s2210_indCatObito").value;
+      document.getElementById("s2210_dtObito_wrap").style.display = ob === "S" ? "" : "none";
+    }
+
+    // =========================================================================
+    // 4. GERENCIAMENTO DO RET (MANUAL, SORTEIO E INJETOR DE ARMADILHAS)
+    // =========================================================================
+    function salvarPreliminares() {
+      estadoRET.s1000Status = document.getElementById("ret_s1000_status").value;
+      estadoRET.tpInsc = document.getElementById("ret_tpInsc").value;
+      estadoRET.nrInsc = document.getElementById("ret_nrInsc").value.trim();
+      estadoRET.razaoSocial = document.getElementById("ret_razaoSocial").value.trim();
+      estadoRET.iniValid = document.getElementById("ret_iniValid").value;
+      estadoRET.s1005Status = document.getElementById("ret_s1005_status").value;
+      estadoRET.estabInsc = document.getElementById("ret_estabInsc").value.trim();
+      estadoRET.codLotacao = document.getElementById("ret_codLotacao").value.trim();
+
+      estadoRET.trabStatus = document.getElementById("ret_trab_status").value;
+      estadoRET.cpfTrab = document.getElementById("ret_cpfTrab").value.trim();
+      estadoRET.nomeTrab = document.getElementById("ret_nomeTrab").value.trim();
+      estadoRET.matricula = document.getElementById("ret_matricula").value.trim();
+      estadoRET.codCateg = document.getElementById("ret_codCateg").value;
+      estadoRET.dtAdm = document.getElementById("ret_dtAdm").value;
+      estadoRET.dtDeslig = document.getElementById("ret_dtDeslig").value;
+      estadoRET.cbo = document.getElementById("ret_cbo").value.trim();
+      estadoRET.armadilhaAtiva = null;
+
+      atualizarResumoRetSidebar();
+      mostrarNotificacao("Base RET atualizada com sucesso.");
+    }
+
+    function limparPreliminares() {
+      document.getElementById("ret_nrInsc").value = "";
+      document.getElementById("ret_razaoSocial").value = "";
+      document.getElementById("ret_estabInsc").value = "";
+      document.getElementById("ret_codLotacao").value = "";
+      document.getElementById("ret_cpfTrab").value = "";
+      document.getElementById("ret_nomeTrab").value = "";
+      document.getElementById("ret_matricula").value = "";
+      document.getElementById("ret_dtAdm").value = "";
+      document.getElementById("ret_dtDeslig").value = "";
+      document.getElementById("ret_cbo").value = "";
+    }
+
+    function sincronizarInputsPreliminares() {
+      document.getElementById("ret_s1000_status").value = estadoRET.s1000Status;
+      document.getElementById("ret_tpInsc").value = estadoRET.tpInsc;
+      document.getElementById("ret_nrInsc").value = estadoRET.nrInsc;
+      document.getElementById("ret_razaoSocial").value = estadoRET.razaoSocial;
+      document.getElementById("ret_iniValid").value = estadoRET.iniValid;
+      document.getElementById("ret_s1005_status").value = estadoRET.s1005Status;
+      document.getElementById("ret_estabInsc").value = estadoRET.estabInsc;
+      document.getElementById("ret_codLotacao").value = estadoRET.codLotacao;
+
+      document.getElementById("ret_trab_status").value = estadoRET.trabStatus;
+      document.getElementById("ret_cpfTrab").value = estadoRET.cpfTrab;
+      document.getElementById("ret_nomeTrab").value = estadoRET.nomeTrab;
+      document.getElementById("ret_matricula").value = estadoRET.matricula;
+      document.getElementById("ret_codCateg").value = estadoRET.codCateg;
+      document.getElementById("ret_dtAdm").value = estadoRET.dtAdm;
+      document.getElementById("ret_dtDeslig").value = estadoRET.dtDeslig;
+      document.getElementById("ret_cbo").value = estadoRET.cbo;
+    }
+
+    function atualizarResumoRetSidebar() {
+      const box = document.getElementById("resumoRetSidebar");
+      const badge = document.getElementById("retBadgeGeral");
+      const s1000Ok = estadoRET.s1000Status === "ATIVO";
+      const s1005Ok = estadoRET.s1005Status === "ATIVO";
+      const trabOk = estadoRET.trabStatus === "S2200_ATIVO" || estadoRET.trabStatus === "S2300_ATIVO";
+
+      if (s1000Ok && s1005Ok && trabOk && !estadoRET.armadilhaAtiva) {
+        badge.className = "status-pill pill-ok";
+        badge.textContent = "RET Íntegro";
+      } else {
+        badge.className = "status-pill pill-warn";
+        badge.textContent = "Atenção no RET";
+      }
+
+      box.innerHTML = `
+        <div><strong>Empregador (S-1000):</strong> ${estadoRET.razaoSocial || "(Vazio)"} —
+          <span style="color:${s1000Ok ? '#168821' : '#c92a2a'}; font-weight:700;">${estadoRET.s1000Status}</span>
+        </div>
+        <div><strong>CNPJ/CPF:</strong> ${estadoRET.nrInsc || "(Vazio)"} | <strong>S-1005:</strong>
+          <span style="color:${s1005Ok ? '#168821' : '#c92a2a'}; font-weight:700;">${estadoRET.s1005Status}</span>
+        </div>
+        <hr style="margin:5px 0; border:none; border-top:1px dashed #cbd5e1;">
+        <div><strong>Trabalhador:</strong> ${estadoRET.nomeTrab || "(Vazio)"}</div>
+        <div><strong>CPF:</strong> ${estadoRET.cpfTrab || "(Vazio)"} | <strong>Matr.:</strong> ${estadoRET.matricula || "N/A"}</div>
+        <div><strong>Status Vínculo:</strong> <span style="font-weight:700; color:${trabOk ? '#168821' : '#b56c00'};">${estadoRET.trabStatus}</span></div>
+        <div><strong>Cat.:</strong> ${estadoRET.codCateg} | <strong>Adm.:</strong> ${estadoRET.dtAdm || "N/A"} ${estadoRET.dtDeslig ? `| <strong>Deslig.:</strong> ${estadoRET.dtDeslig}` : ""}</div>
+      `;
+    }
+
+    function restaurarRetValido() {
+      Object.assign(estadoRET, {
+        s1000Status: "ATIVO",
+        tpInsc: "1",
+        nrInsc: "12345678000199",
+        razaoSocial: "METALÚRGICA SÃO PAULO LTDA",
+        iniValid: "2021-01",
+        s1005Status: "ATIVO",
+        estabInsc: "12345678000199",
+        codLotacao: "LOT-FAB-01",
+        trabStatus: "S2200_ATIVO",
+        cpfTrab: "38945612800",
+        nomeTrab: "CARLOS EDUARDO DOS SANTOS",
+        matricula: "MAT-2024-0087",
+        codCateg: "101",
+        dtAdm: "2024-03-10",
+        dtDeslig: "",
+        cbo: "724315",
+        armadilhaAtiva: null
+      });
+      sincronizarInputsPreliminares();
+      atualizarResumoRetSidebar();
+      copiarRetParaFormularios();
+      mostrarNotificacao("Base RET restaurada para o cenário válido padrão.");
+    }
+
+    function injetarArmadilha(tipo) {
+      Object.assign(estadoRET, {
+        s1000Status: "ATIVO",
+        tpInsc: "1",
+        nrInsc: "12345678000199",
+        razaoSocial: "METALÚRGICA SÃO PAULO LTDA",
+        iniValid: "2021-01",
+        s1005Status: "ATIVO",
+        estabInsc: "12345678000199",
+        codLotacao: "LOT-FAB-01",
+        trabStatus: "S2200_ATIVO",
+        cpfTrab: "38945612800",
+        nomeTrab: "CARLOS EDUARDO DOS SANTOS",
+        matricula: "MAT-2024-0087",
+        codCateg: "101",
+        dtAdm: "2024-03-10",
+        dtDeslig: "",
+        cbo: "724315",
+        armadilhaAtiva: tipo
+      });
+      let msg = "";
+
+      switch (tipo) {
+        case "SEM_S1000":
+          estadoRET.s1000Status = "INEXISTENTE";
+          msg = "Armadilha 1 ativada: empregador sem S-1000 no RET. Transmita um evento SST para ver o bloqueio.";
+          break;
+        case "SEM_S1005":
+          estadoRET.s1005Status = "INEXISTENTE";
+          msg = "Armadilha 2 ativada: estabelecimento/lotação sem S-1005 no RET.";
+          break;
+        case "SO_S2190":
+          estadoRET.trabStatus = "SO_S2190";
+          msg = "Armadilha 3 ativada: trabalhador apenas com S-2190 (sem S-2200).";
+          break;
+        case "DESLIGADO":
+          estadoRET.trabStatus = "DESLIGADO";
+          estadoRET.dtDeslig = "2026-10-15";
+          msg = "Armadilha 4 ativada: trabalhador desligado (S-2299) em 15/10/2026.";
+          break;
+        case "DATA_PRE_ADMISSAO":
+          estadoRET.dtAdm = "2026-12-01";
+          msg = "Armadilha 5 ativada: admissão no RET em 01/12/2026 (posterior a eventos de novembro).";
+          break;
+        case "CATEGORIA_FACULTATIVA":
+          estadoRET.trabStatus = "S2300_ATIVO";
+          estadoRET.codCateg = "901";
+          estadoRET.matricula = "";
+          msg = "Armadilha 6 ativada: trabalhador na categoria 901 (Estagiário - TSVE S-2300).";
+          break;
+        case "CPF_DIVERGENTE":
+          estadoRET.cpfTrab = "99988877766";
+          msg = "Armadilha 7 ativada: CPF no RET alterado para 99988877766 (divergente do formulário).";
+          break;
+      }
+
+      sincronizarInputsPreliminares();
+      atualizarResumoRetSidebar();
+      if (tipo !== "CPF_DIVERGENTE") {
+        copiarRetParaFormularios();
+      }
+      mostrarNotificacao(msg);
+    }
+
+    function sortearCenario(comArmadilha) {
+      const empresas = [
+        { cnpj: "12345678000199", razao: "METALÚRGICA SÃO PAULO LTDA" },
+        { cnpj: "45987123000155", razao: "CONSTRUTORA HORIZONTE ENGENHARIA S/A" },
+        { cnpj: "78451296000130", razao: "HOSPITAL SANTA CLARA DE ASSIS" },
+        { cnpj: "33214569000188", razao: "TRANSPORTADORA RÁPIDO BRASIL LTDA" }
+      ];
+      const trabalhadores = [
+        { cpf: "38945612800", nome: "CARLOS EDUARDO DOS SANTOS", mat: "MAT-2024-0087", cbo: "724315" },
+        { cpf: "41278965412", nome: "MARIANA OLIVEIRA COSTA", mat: "MAT-2023-0412", cbo: "322205" },
+        { cpf: "29874125890", nome: "ROBERTO ALMEIDA FERREIRA", mat: "MAT-2025-0199", cbo: "782510" },
+        { cpf: "51478932145", nome: "JULIANA PEREIRA LIMA", mat: "MAT-2022-0305", cbo: "715210" }
+      ];
+
+      const emp = empresas[Math.floor(Math.random() * empresas.length)];
+      const trab = trabalhadores[Math.floor(Math.random() * trabalhadores.length)];
+
+      Object.assign(estadoRET, {
+        s1000Status: "ATIVO",
+        tpInsc: "1",
+        nrInsc: emp.cnpj,
+        razaoSocial: emp.razao,
+        iniValid: "2021-01",
+        s1005Status: "ATIVO",
+        estabInsc: emp.cnpj,
+        codLotacao: "LOT-FAB-01",
+        trabStatus: "S2200_ATIVO",
+        cpfTrab: trab.cpf,
+        nomeTrab: trab.nome,
+        matricula: trab.mat,
+        codCateg: "101",
+        dtAdm: "2024-03-10",
+        dtDeslig: "",
+        cbo: trab.cbo,
+        armadilhaAtiva: null
+      });
+
+      sincronizarInputsPreliminares();
+      atualizarResumoRetSidebar();
+      copiarRetParaFormularios();
+
+      if (comArmadilha) {
+        const traps = ["SEM_S1000", "SEM_S1005", "SO_S2190", "DESLIGADO", "DATA_PRE_ADMISSAO", "CATEGORIA_FACULTATIVA"];
+        const sorteada = traps[Math.floor(Math.random() * traps.length)];
+        injetarArmadilha(sorteada);
+      } else {
+        mostrarNotificacao(`Cenário limpo sorteado: ${emp.razao} — ${trab.nome} (CPF: ${trab.cpf}).`);
+      }
+    }
+
+    function copiarRetParaFormularios() {
+      ["s2210", "s2220", "s2240", "s2230", "s2221"].forEach(ev => {
+        const cpfEl = document.getElementById(`${ev}_cpfTrab`);
+        const matEl = document.getElementById(`${ev}_matricula`);
+        if (cpfEl) cpfEl.value = estadoRET.cpfTrab;
+        if (matEl) matEl.value = estadoRET.matricula;
+      });
+      const localInsc = document.getElementById("s2210_local_nrInsc");
+      if (localInsc) localInsc.value = estadoRET.estabInsc;
+      const ambInsc = document.getElementById("s2240_amb_nrInsc");
+      if (ambInsc) ambInsc.value = estadoRET.estabInsc;
+    }
+
+    function limparForm(formId) {
+      const form = document.getElementById(formId);
+      if (!form) return;
+      form.reset();
+      form.querySelectorAll('input[type="hidden"]').forEach(h => { h.value = ""; });
+
+      if (formId === "formS2210") {
+        toggleRecibo("s2210");
+        toggleCatOrigem();
+        toggleDataObito();
+        document.getElementById("retorno-s2210").innerHTML = "";
+        document.getElementById("xml-box-s2210").classList.add("hidden");
+      } else if (formId === "formS2220") {
+        toggleRecibo("s2220");
+        document.getElementById("retorno-s2220").innerHTML = "";
+        document.getElementById("xml-box-s2220").classList.add("hidden");
+      } else if (formId === "formS2240") {
+        toggleRecibo("s2240");
+        document.getElementById("retorno-s2240").innerHTML = "";
+        document.getElementById("xml-box-s2240").classList.add("hidden");
+      } else if (formId === "formS2230") {
+        document.getElementById("retorno-s2230").innerHTML = "";
+      } else if (formId === "formS2221") {
+        document.getElementById("retorno-s2221").innerHTML = "";
+      } else if (formId === "formS3000") {
+        document.getElementById("retorno-s3000").innerHTML = "";
+      }
+    }
+
+    // =========================================================================
+    // 5. BUSCA INTERATIVA NAS TABELAS DO eSOCIAL (TEXTBOX COM AUTOCOMPLETE)
+    // =========================================================================
+    function filtrarTabela(nomeTabela, inputId, dropId, hiddenId) {
+      const termo = document.getElementById(inputId).value.toLowerCase().trim();
+      const drop = document.getElementById(dropId);
+      const lista = TABELAS_ESOCIAL[nomeTabela] || [];
+
+      const filtrados = lista.filter(item =>
+        item.cod.toLowerCase().includes(termo) || item.desc.toLowerCase().includes(termo)
+      );
+
+      if (filtrados.length === 0) {
+        drop.innerHTML = `<div class="search-item" style="color:#64748b;">Nenhum código encontrado para "${termo}"</div>`;
+      } else {
+        drop.innerHTML = filtrados.map(item => `
+          <div class="search-item" onclick="selecionarItemTabela('${inputId}', '${dropId}', '${hiddenId}', '${item.cod}', '${item.desc.replace(/'/g, "\\'")}')">
+            <strong>${item.cod}</strong> — ${item.desc}
+          </div>
+        `).join("");
+      }
+      drop.classList.add("open");
+    }
+
+    function selecionarItemTabela(inputId, dropId, hiddenId, cod, desc) {
+      document.getElementById(inputId).value = `${cod} - ${desc}`;
+      document.getElementById(hiddenId).value = cod;
+      document.getElementById(dropId).classList.remove("open");
+    }
+
+    // =========================================================================
+    // 6. BLOCOS REPETÍVEIS (EXAMES NO S-2220 E AGENTES NOCIVOS NO S-2240)
+    // =========================================================================
+    let contadorExames = 0;
+    function adicionarExameS2220(codInicial = "", descInicial = "") {
+      contadorExames++;
+      const idx = contadorExames;
+      const container = document.getElementById("lista-exames-s2220");
+      const div = document.createElement("div");
+      div.className = "repeatable-row";
+      div.id = `exame-row-${idx}`;
+      div.innerHTML = `
+        <div class="repeatable-header">
+          <span>Exame / Avaliação Clínica #${idx}</span>
+          ${idx > 1 ? `<button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('exame-row-${idx}').remove()">Remover</button>` : ""}
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>Data do Exame <span class="req">*</span> <span class="xml-tag">&lt;dtExm&gt;</span></label>
+            <input type="date" class="exm-dt" value="2026-11-20" />
+          </div>
+          <div class="form-group search-combo-wrap">
+            <label>Procedimento Diagnóstico (Tabela 27) <span class="req">*</span> <span class="xml-tag">&lt;procRealizado&gt;</span></label>
+            <input type="text" id="exm_search_${idx}" autocomplete="off"
+                   value="${codInicial ? `${codInicial} - ${descInicial}` : ""}"
+                   placeholder="Busque código ou exame (ex.: 0295, audiometria)..."
+                   oninput="filtrarTabela('TAB27', 'exm_search_${idx}', 'exm_drop_${idx}', 'exm_cod_${idx}')"
+                   onfocus="filtrarTabela('TAB27', 'exm_search_${idx}', 'exm_drop_${idx}', 'exm_cod_${idx}')" />
+            <input type="hidden" id="exm_cod_${idx}" class="exm-proc" value="${codInicial}" />
+            <div id="exm_drop_${idx}" class="search-dropdown"></div>
+          </div>
+          <div class="form-group">
+            <label>Ordem do Exame <span class="xml-tag">&lt;ordExame&gt;</span></label>
+            <select class="exm-ord">
+              <option value="1">1 - Inicial</option>
+              <option value="2">2 - Sequencial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Indicação de Resultado <span class="xml-tag">&lt;indResult&gt;</span></label>
+            <select class="exm-res">
+              <option value="1">1 - Normal</option>
+              <option value="2">2 - Alterado</option>
+              <option value="3">3 - Estável</option>
+              <option value="4">4 - Agravamento</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Observação do Procedimento <span class="xml-tag">&lt;obsProc&gt;</span></label>
+            <input type="text" class="exm-obs" placeholder="Opcional" />
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    let contadorAgentes = 0;
+    function adicionarAgenteS2240(codInicial = "", descInicial = "") {
+      contadorAgentes++;
+      const idx = contadorAgentes;
+      const container = document.getElementById("lista-agentes-s2240");
+      const div = document.createElement("div");
+      div.className = "repeatable-row";
+      div.id = `agente-row-${idx}`;
+      div.innerHTML = `
+        <div class="repeatable-header">
+          <span>Agente Nocivo #${idx} (Tabela 24)</span>
+          ${idx > 1 ? `<button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('agente-row-${idx}').remove()">Remover</button>` : ""}
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group search-combo-wrap" style="grid-column: span 2;">
+            <label>Código do Agente Nocivo (Tabela 24) <span class="req">*</span> <span class="xml-tag">&lt;codAgNoc&gt;</span></label>
+            <input type="text" id="ag_search_${idx}" autocomplete="off"
+                   value="${codInicial ? `${codInicial} - ${descInicial}` : ""}"
+                   placeholder="Busque código ou agente (ex.: 09.01.001, ruído, sílica, benzeno)..."
+                   oninput="filtrarTabela('TAB24', 'ag_search_${idx}', 'ag_drop_${idx}', 'ag_cod_${idx}')"
+                   onfocus="filtrarTabela('TAB24', 'ag_search_${idx}', 'ag_drop_${idx}', 'ag_cod_${idx}')" />
+            <input type="hidden" id="ag_cod_${idx}" class="ag-cod" value="${codInicial}" />
+            <div id="ag_drop_${idx}" class="search-dropdown"></div>
+          </div>
+          <div class="form-group">
+            <label>Tipo de Avaliação <span class="xml-tag">&lt;tpAval&gt;</span></label>
+            <select class="ag-tpAval">
+              <option value="1">1 - Critério quantitativo</option>
+              <option value="2">2 - Critério qualitativo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Intensidade / Concentração <span class="xml-tag">&lt;intConc&gt;</span></label>
+            <input type="text" class="ag-intConc" placeholder="Ex.: 88.5 (se quantitativo)" />
+          </div>
+          <div class="form-group">
+            <label>Limite de Tolerância <span class="xml-tag">&lt;limTol&gt;</span></label>
+            <input type="text" class="ag-limTol" placeholder="Ex.: 85.0" />
+          </div>
+          <div class="form-group">
+            <label>Unidade de Medida (Tabela 30) <span class="xml-tag">&lt;unMed&gt;</span></label>
+            <select class="ag-unMed">
+              <option value="">Não aplicável</option>
+              <option value="1">1 - Dose diária de ruído (%)</option>
+              <option value="2">2 - Decibel linear (dB)</option>
+              <option value="3">3 - Decibel (A) (dB(A))</option>
+              <option value="9">9 - Miligrama por metro cúbico (mg/m³)</option>
+              <option value="11">11 - Parte por milhão (ppm)</option>
+              <option value="15">15 - Grau Celsius (°C - IBUTG)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Técnica de Medição <span class="xml-tag">&lt;tecMedicao&gt;</span></label>
+            <input type="text" class="ag-tec" placeholder="Ex.: NHO-01 Fundacentro / Dosimetria" />
+          </div>
+          <div class="form-group">
+            <label>Utiliza EPC? <span class="xml-tag">&lt;utilizEPC&gt;</span></label>
+            <select class="ag-epc">
+              <option value="0">0 - Não se aplica</option>
+              <option value="1">1 - Não implementa</option>
+              <option value="2">2 - Implementa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>EPC Eficaz? <span class="xml-tag">&lt;eficEpc&gt;</span></label>
+            <select class="ag-eficEpc">
+              <option value="">N/A</option>
+              <option value="S">S - Sim</option>
+              <option value="N">N - Não</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Utiliza EPI? <span class="xml-tag">&lt;utilizEPI&gt;</span></label>
+            <select class="ag-epi">
+              <option value="2">2 - Utiliza</option>
+              <option value="1">1 - Não utiliza</option>
+              <option value="0">0 - Não se aplica</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>EPI Eficaz? <span class="xml-tag">&lt;eficEpi&gt;</span></label>
+            <select class="ag-eficEpi">
+              <option value="S">S - Sim</option>
+              <option value="N">N - Não</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Certificado de Aprovação (CA) do EPI <span class="xml-tag">&lt;docAval&gt;</span></label>
+            <input type="text" class="ag-ca" placeholder="Ex.: 14235" />
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    // =========================================================================
+    // 7. MOTOR CENTRAL DE VALIDAÇÃO DO eSOCIAL S-1.3 (RET + REGRAS DE NEGÓCIO)
+    // =========================================================================
+    function validarPreRequisitosRET({ cpf, matricula, codCateg, dataEvento, eventoNome, localNrInsc }) {
+      const ocorrencias = [];
+
+      if (estadoRET.s1000Status !== "ATIVO" || !estadoRET.nrInsc) {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "102",
+          regra: "REGRA_EXISTE_INFO_EMPREGADOR",
+          origem: "RH / Departamento Pessoal (Evento S-1000)",
+          mensagem: "Não existe informação do empregador cadastrada no RET para o período informado.",
+          dica: "O evento S-1000 (Informações do Empregador) é o primeiro evento que deve ser enviado ao eSocial. Sem ele, nenhum evento de SST é recepcionado. Peça ao RH/DP para transmitir o S-1000 ou ajuste a Base RET na Aba 0."
+        });
+        return ocorrencias;
+      }
+
+      if (estadoRET.s1005Status !== "ATIVO" || (localNrInsc && localNrInsc !== estadoRET.estabInsc && localNrInsc !== estadoRET.nrInsc)) {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "601",
+          regra: "REGRA_EXISTE_ESTABELECIMENTO",
+          origem: "RH / Departamento Pessoal (Evento S-1005)",
+          mensagem: `Estabelecimento/Obra (${localNrInsc || "não informado"}) não localizado ou sem vigência na Tabela S-1005.`,
+          dica: "Antes de vincular o local do acidente (S-2210) ou ambiente de trabalho (S-2240) a um CNPJ/CNO/CAEPF, o RH deve cadastrar esse estabelecimento no evento S-1005."
+        });
+      }
+
+      if (!cpf || cpf.length !== 11 || !/^\d{11}$/.test(cpf)) {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "537",
+          regra: "REGRA_VALIDA_CPF",
+          origem: "Preenchimento SST (Campo <cpfTrab>)",
+          mensagem: "CPF do trabalhador inválido. Deve conter exatamente 11 dígitos numéricos.",
+          dica: "Verifique se o CPF foi digitado sem pontos ou traços e com os 11 algarismos."
+        });
+        return ocorrencias;
+      }
+
+      if (estadoRET.trabStatus === "INEXISTENTE" || cpf !== estadoRET.cpfTrab) {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "106",
+          regra: "REGRA_RET_TRABALHADOR_EXISTENTE",
+          origem: "RH / Departamento Pessoal (Eventos S-2200 / S-2300)",
+          mensagem: `Trabalhador de CPF ${cpf} não encontrado na base do RET deste empregador.`,
+          dica: "No eSocial, o SST não cadastra trabalhadores. O RH precisa primeiro enviar o evento de admissão (S-2200) ou início de TSVE (S-2300)."
+        });
+        return ocorrencias;
+      }
+
+      if (estadoRET.trabStatus === "SO_S2190") {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "724",
+          regra: "REGRA_VINCULO_DEFINITIVO_EXISTENTE",
+          origem: "RH / Departamento Pessoal (Pendência de S-2200 após S-2190)",
+          mensagem: "Consta apenas Registro Preliminar (S-2190) para o trabalhador. O evento de SST exige o envio prévio do evento completo S-2200.",
+          dica: "O S-2190 serve apenas para cumprir o prazo de admissão antes do início das atividades. Para transmitir S-2210, S-2220 ou S-2240, o RH precisa transmitir o S-2200 completo!"
+        });
+      }
+
+      if (estadoRET.trabStatus === "S2200_ATIVO" && matricula !== estadoRET.matricula) {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "107",
+          regra: "REGRA_RET_MATRICULA_EXISTENTE",
+          origem: "Preenchimento SST ou Divergência de Cadastro RH",
+          mensagem: `A matrícula informada (${matricula || "em branco"}) não corresponde ao vínculo ativo no RET (${estadoRET.matricula}).`,
+          dica: "Para empregados (S-2200), a matrícula deve ser idêntica à cadastrada pelo RH no evento de admissão."
+        });
+      }
+
+      if (dataEvento) {
+        if (estadoRET.dtAdm && dataEvento < estadoRET.dtAdm) {
+          const ehAdmissional = (eventoNome === "S-2220" && document.getElementById("s2220_tpExameOcup").value === "0");
+          if (!ehAdmissional) {
+            ocorrencias.push({
+              tipo: "1 - Erro",
+              codigo: "301",
+              regra: "REGRA_VINCULO_ATIVO_NA_DTEVENTO",
+              origem: "RH (Data de Admissão S-2200) ou Data do Evento SST",
+              mensagem: `A data do evento (${dataEvento}) é anterior à data de admissão do trabalhador (${estadoRET.dtAdm}) registrada no RET.`,
+              dica: "Exceto o ASO Admissional, os eventos de SST não podem ter data anterior ao início do vínculo. Confirme com o RH se a data de admissão no S-2200 está correta."
+            });
+          }
+        }
+
+        if (estadoRET.trabStatus === "DESLIGADO" && estadoRET.dtDeslig && dataEvento > estadoRET.dtDeslig) {
+          ocorrencias.push({
+            tipo: "1 - Erro",
+            codigo: "302",
+            regra: "REGRA_VINCULO_ATIVO_NA_DTEVENTO",
+            origem: "RH (Desligamento S-2299) ou Data do Evento SST",
+            mensagem: `Não é permitido registrar evento em ${dataEvento}, pois o vínculo foi encerrado em ${estadoRET.dtDeslig} (S-2299).`,
+            dica: "Verifique se houve desligamento indevido pelo RH ou se a data do evento SST está incorreta. (Nota: ASO demissional pode ocorrer até 10 dias após o desligamento conforme NR-07/MOS)."
+          });
+        }
+      }
+
+      if (estadoRET.codCateg === "901" || estadoRET.codCateg === "104") {
+        ocorrencias.push({
+          tipo: "1 - Erro",
+          codigo: "812",
+          regra: "REGRA_CATEGORIA_OBRIGATORIEDADE_SST",
+          origem: "Enquadramento Legal / Categoria RET (Tabela 01)",
+          mensagem: `A categoria ${estadoRET.codCateg} (${estadoRET.codCateg === "901" ? "Estagiário" : "Empregado Doméstico"}) não possui obrigatoriedade de envio dos eventos de SST (S-2210/S-2220/S-2240) no eSocial.`,
+          dica: "Conforme o MOS S-1.3, estagiários (901) e empregados domésticos (104) não são sujeitos ao envio obrigatório dos eventos de SST no eSocial (no caso de estagiário, aplica-se a Lei 11.788/2008 fora do eSocial SST)."
+        });
+      }
+
+      return ocorrencias;
+    }
+
+    function validarRetificacao(indRetif, nrRecibo, tipoEvento) {
+      const erros = [];
+      if (indRetif === "2") {
+        if (!nrRecibo || nrRecibo.trim().length < 10) {
+          erros.push({
+            tipo: "1 - Erro",
+            codigo: "204",
+            regra: "REGRA_RETIFICACAO_RECIBO_OBRIGATORIO",
+            origem: "Preenchimento SST (<indRetif> = 2)",
+            mensagem: "Para evento de retificação (indRetif = 2), é obrigatório informar o número do recibo válido do evento original.",
+            dica: "Copie o número de recibo gerado na transmissão original (disponível na aba Histórico & Relatório PDF)."
+          });
+        } else {
+          const achou = recibosAtivos.find(r => r.recibo === nrRecibo.trim() && r.evento === tipoEvento && !r.excluido);
+          if (!achou) {
+            erros.push({
+              tipo: "1 - Erro",
+              codigo: "205",
+              regra: "REGRA_EXISTE_EVENTO_A_RETIFICAR",
+              origem: "Preenchimento SST (<nrRecibo>)",
+              mensagem: `O recibo "${nrRecibo}" não foi localizado ou já foi excluído (S-3000) para o evento ${tipoEvento}.`,
+              dica: "Só é possível retificar um evento que já foi aceito anteriormente e não sofreu exclusão via S-3000."
+            });
+          }
+        }
+      }
+      return erros;
+    }
+
+    // =========================================================================
+    // 8. VALIDAÇÕES ESPECÍFICAS: S-2210 (CAT)
+    // =========================================================================
+    function transmitirS2210() {
+      const dados = {
+        indRetif: document.getElementById("s2210_indRetif").value,
+        nrRecibo: document.getElementById("s2210_nrRecibo").value.trim(),
+        cpfTrab: document.getElementById("s2210_cpfTrab").value.trim(),
+        matricula: document.getElementById("s2210_matricula").value.trim(),
+        codCateg: document.getElementById("s2210_codCateg").value.trim(),
+        dtAcid: document.getElementById("s2210_dtAcid").value,
+        tpAcid: document.getElementById("s2210_tpAcid").value,
+        hrAcid: document.getElementById("s2210_hrAcid").value.trim(),
+        tpCat: document.getElementById("s2210_tpCat").value,
+        indCatObito: document.getElementById("s2210_indCatObito").value,
+        dtObito: document.getElementById("s2210_dtObito").value,
+        nrRecCatOrig: document.getElementById("s2210_nrRecCatOrig").value.trim(),
+        dtTransmissao: document.getElementById("s2210_dtTransmissao").value,
+        tpLocal: document.getElementById("s2210_tpLocal").value,
+        dscLocal: document.getElementById("s2210_dscLocal").value.trim(),
+        localNrInsc: document.getElementById("s2210_local_nrInsc").value.trim(),
+        codParteAting: document.getElementById("s2210_codParteAting").value,
+        codAgntCausador: document.getElementById("s2210_codAgntCausador").value,
+        codSitGeradora: document.getElementById("s2210_codSitGeradora").value,
+        dtAtendimento: document.getElementById("s2210_dtAtendimento").value,
+        hrAtendimento: document.getElementById("s2210_hrAtendimento").value.trim(),
+        dscLesao: document.getElementById("s2210_dscLesao").value,
+        codCID: document.getElementById("s2210_codCID").value.trim().toUpperCase(),
+        nmEmit: document.getElementById("s2210_nmEmit").value.trim(),
+        nrOC: document.getElementById("s2210_nrOC").value.trim()
+      };
+
+      const ocorrencias = [
+        ...validarPreRequisitosRET({
+          cpf: dados.cpfTrab,
+          matricula: dados.matricula,
+          codCateg: dados.codCateg,
+          dataEvento: dados.dtAcid,
+          eventoNome: "S-2210",
+          localNrInsc: dados.tpLocal === "1" ? dados.localNrInsc : null
+        }),
+        ...validarRetificacao(dados.indRetif, dados.nrRecibo, "S-2210")
+      ];
+
+      if (!dados.dtAcid) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "402", regra: "REGRA_CAMPO_OBRIGATORIO",
+          origem: "Preenchimento SST (<dtAcid>)",
+          mensagem: "A data do acidente (<dtAcid>) é obrigatória.",
+          dica: "Informe a data em que ocorreu o acidente típico/trajeto ou a data do diagnóstico/afastamento da doença ocupacional."
+        });
+      }
+
+      if ((dados.tpAcid === "1" || dados.tpAcid === "3") && (!dados.hrAcid || !/^\d{4}$/.test(dados.hrAcid))) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "418", regra: "REGRA_S2210_HORA_ACIDENTE",
+          origem: "Preenchimento SST (<hrAcid>)",
+          mensagem: "Para acidente Típico (1) ou de Trajeto (3), a hora do acidente (<hrAcid>) é obrigatória no formato HHMM (4 dígitos).",
+          dica: "Informe a hora com 4 dígitos sem dois-pontos (exemplo: 0830 ou 1445). Apenas para Doença (tpAcid = 2) a hora é dispensada."
+        });
+      }
+
+      if (dados.indCatObito === "S" && !dados.dtObito) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "421", regra: "REGRA_S2210_DATA_OBITO",
+          origem: "Preenchimento SST (<dtObito>)",
+          mensagem: "Quando <indCatObito> = 'S', o preenchimento da data do óbito (<dtObito>) é obrigatório.",
+          dica: "Informe a data do óbito no grupo <cat>."
+        });
+      }
+
+      if ((dados.tpCat === "2" || dados.tpCat === "3") && !dados.nrRecCatOrig) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "425", regra: "REGRA_S2210_CAT_ORIGEM",
+          origem: "Preenchimento SST (<nrRecCatOrig>)",
+          mensagem: "Para CAT de Reabertura (2) ou Comunicação de Óbito (3), é obrigatório informar o recibo da CAT Inicial (<nrRecCatOrig>).",
+          dica: "Uma CAT de reabertura ou óbito sempre referencia o número do recibo da CAT inicial transmitida anteriormente."
+        });
+      }
+
+      if (!dados.dscLocal || !dados.codParteAting || !dados.codAgntCausador || !dados.codSitGeradora || !dados.dscLesao) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "409", regra: "REGRA_TABELAS_CAT_OBRIGATORIAS",
+          origem: "Preenchimento SST (Tabelas 13, 14/15, 16 e 17)",
+          mensagem: "Campos obrigatórios da CAT não preenchidos ou não selecionados nas tabelas padronizadas (Local, Parte Atingida, Agente Causador, Situação Geradora ou Natureza da Lesão).",
+          dica: "Clique nos campos de busca das Tabelas 13, 14/15, 16 e 17 e selecione um item válido da lista suspensa."
+        });
+      }
+
+      if (!dados.dtAtendimento || !dados.codCID || !dados.nmEmit || !dados.nrOC) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "430", regra: "REGRA_S2210_ATESTADO_OBRIGATORIO",
+          origem: "Preenchimento SST (Grupo <atestado>)",
+          mensagem: "Dados do atestado médico incompletos (Data do atendimento, CID-10, Nome do médico ou CRM/CRO).",
+          dica: "Toda CAT exige as informações do atendimento médico prestado ao trabalhador acidentado."
+        });
+      }
+
+      if (dados.dtAcid && dados.dtTransmissao) {
+        const dAcid = new Date(dados.dtAcid + "T00:00:00");
+        const dTrans = new Date(dados.dtTransmissao + "T00:00:00");
+        const diffDias = Math.floor((dTrans - dAcid) / 86400000);
+        if (diffDias > 1 || (dados.indCatObito === "S" && diffDias > 0)) {
+          ocorrencias.push({
+            tipo: "2 - Advertência",
+            codigo: "901",
+            regra: "ADVERTENCIA_PRAZO_CAT_LEI_8213",
+            origem: "Prazo Legal de Transmissão SST",
+            mensagem: `CAT transmitida fora do prazo legal (${diffDias} dia(s) após o acidente). O evento é recepcionado, mas sujeito à multa administrativa (Art. 22 da Lei 8.213/1991).`,
+            dica: "A CAT deve ser comunicada até o 1º dia útil seguinte ao da ocorrência e, em caso de morte, de imediato. O eSocial não bloqueia o envio extemporâneo, mas registra a advertência."
+          });
+        }
+      }
+
+      finalizarProcessamentoEvento("S-2210", dados.cpfTrab, dados.dtAcid, ocorrencias, "retorno-s2210");
+      gerarPreviewXmlS2210();
+    }
+
+    function preencherExemploS2210() {
+      copiarRetParaFormularios();
+      document.getElementById("s2210_indRetif").value = "1";
+      toggleRecibo("s2210");
+      document.getElementById("s2210_dtAcid").value = "2026-11-24";
+      document.getElementById("s2210_tpAcid").value = "1";
+      document.getElementById("s2210_hrAcid").value = "1015";
+      document.getElementById("s2210_hrsTrab").value = "0215";
+      document.getElementById("s2210_tpCat").value = "1";
+      toggleCatOrigem();
+      document.getElementById("s2210_indCatObito").value = "N";
+      toggleDataObito();
+      document.getElementById("s2210_dtTransmissao").value = "2026-11-25";
+      document.getElementById("s2210_obsCAT").value = "Prensamento do dedo indicador direito durante ajuste de dispositivo na prensa hidráulica.";
+      document.getElementById("s2210_tpLocal").value = "1";
+      document.getElementById("s2210_dscLocal").value = "Setor de Estamparia - Linha 02";
+      selecionarItemTabela("s2210_parteAting_search", "s2210_parteAting_drop", "s2210_codParteAting", "756130000", "Dedo");
+      document.getElementById("s2210_lateralidade").value = "2";
+      selecionarItemTabela("s2210_agente_search", "s2210_agente_drop", "s2210_codAgntCausador", "302010200", "Prensa mecânica, hidráulica ou pneumática");
+      selecionarItemTabela("s2210_sit_search", "s2210_sit_drop", "s2210_codSitGeradora", "200050100", "Aprisionamento em, sob ou entre objetos / partes móveis de máquina");
+      document.getElementById("s2210_dtAtendimento").value = "2026-11-24";
+      document.getElementById("s2210_hrAtendimento").value = "1105";
+      document.getElementById("s2210_durTrat").value = "14";
+      selecionarItemTabela("s2210_lesao_search", "s2210_lesao_drop", "s2210_dscLesao", "702010000", "Corte, laceração, ferida contusa, punctura (ferida aberta)");
+      document.getElementById("s2210_codCID").value = "S610";
+      document.getElementById("s2210_nmEmit").value = "Dr. Fernando Augusto Mendes";
+      document.getElementById("s2210_nrOC").value = "145890";
+    }
+
+    function gerarPreviewXmlS2210() {
+      const box = document.getElementById("xml-box-s2210");
+      const pre = document.getElementById("xml-pre-s2210");
+      box.classList.remove("hidden");
+      pre.textContent = `<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtCAT/v_S_01_03_00">
+  <evtCAT Id="${gerarIdEventoXml("00001")}">
+    <ideEvento>
+      <indRetif>${document.getElementById("s2210_indRetif").value}</indRetif>
+      <tpAmb>2</tpAmb>
+      <procEmi>${document.getElementById("s2210_procEmi").value}</procEmi>
+      <verProc>Simulador_SST_Prof_ThiagoMoreno_1.3</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>${estadoRET.tpInsc}</tpInsc>
+      <nrInsc>${estadoRET.nrInsc}</nrInsc>
+    </ideEmpregador>
+    <ideVinculo>
+      <cpfTrab>${document.getElementById("s2210_cpfTrab").value}</cpfTrab>
+      <matricula>${document.getElementById("s2210_matricula").value}</matricula>
+    </ideVinculo>
+    <cat>
+      <dtAcid>${document.getElementById("s2210_dtAcid").value}</dtAcid>
+      <tpAcid>${document.getElementById("s2210_tpAcid").value}</tpAcid>
+      <hrAcid>${document.getElementById("s2210_hrAcid").value}</hrAcid>
+      <tpCat>${document.getElementById("s2210_tpCat").value}</tpCat>
+      <indCatObito>${document.getElementById("s2210_indCatObito").value}</indCatObito>
+      <indComunPolicia>${document.getElementById("s2210_indComunPolicia").value}</indComunPolicia>
+      <codSitGeradora>${document.getElementById("s2210_codSitGeradora").value}</codSitGeradora>
+      <iniciatCAT>${document.getElementById("s2210_iniciatCAT").value}</iniciatCAT>
+      <localAcidente>
+        <tpLocal>${document.getElementById("s2210_tpLocal").value}</tpLocal>
+        <dscLocal>${document.getElementById("s2210_dscLocal").value}</dscLocal>
+        <codMunic>${document.getElementById("s2210_codMunic").value}</codMunic>
+        <uf>${document.getElementById("s2210_uf").value}</uf>
+      </localAcidente>
+      <parteAtingida>
+        <codParteAting>${document.getElementById("s2210_codParteAting").value}</codParteAting>
+        <lateralidade>${document.getElementById("s2210_lateralidade").value}</lateralidade>
+      </parteAtingida>
+      <agenteCausador>
+        <codAgntCausador>${document.getElementById("s2210_codAgntCausador").value}</codAgntCausador>
+      </agenteCausador>
+      <atestado>
+        <dtAtendimento>${document.getElementById("s2210_dtAtendimento").value}</dtAtendimento>
+        <hrAtendimento>${document.getElementById("s2210_hrAtendimento").value}</hrAtendimento>
+        <indInternacao>${document.getElementById("s2210_indInternacao").value}</indInternacao>
+        <durTrat>${document.getElementById("s2210_durTrat").value}</durTrat>
+        <indAfast>${document.getElementById("s2210_indAfast").value}</indAfast>
+        <dscLesao>${document.getElementById("s2210_dscLesao").value}</dscLesao>
+        <codCID>${document.getElementById("s2210_codCID").value}</codCID>
+        <emitente>
+          <nmEmit>${document.getElementById("s2210_nmEmit").value}</nmEmit>
+          <ideOC>${document.getElementById("s2210_ideOC").value}</ideOC>
+          <nrOC>${document.getElementById("s2210_nrOC").value}</nrOC>
+          <ufOC>${document.getElementById("s2210_ufOC").value}</ufOC>
+        </emitente>
+      </atestado>
+    </cat>
+  </evtCAT>
+</eSocial>`;
+    }
+
+    // =========================================================================
+    // 9. VALIDAÇÕES ESPECÍFICAS: S-2220 (MONITORAMENTO SAÚDE / ASO)
+    // =========================================================================
+    function transmitirS2220() {
+      const indRetif = document.getElementById("s2220_indRetif").value;
+      const nrRecibo = document.getElementById("s2220_nrRecibo").value.trim();
+      const cpfTrab = document.getElementById("s2220_cpfTrab").value.trim();
+      const matricula = document.getElementById("s2220_matricula").value.trim();
+      const codCateg = document.getElementById("s2220_codCateg").value.trim();
+      const dtAso = document.getElementById("s2220_dtAso").value;
+      const dtTransmissao = document.getElementById("s2220_dtTransmissao").value;
+      const nmMed = document.getElementById("s2220_nmMed").value.trim();
+      const nrCRM = document.getElementById("s2220_nrCRM").value.trim();
+      const nmResp = document.getElementById("s2220_nmResp").value.trim();
+      const respCRM = document.getElementById("s2220_respCRM").value.trim();
+
+      const ocorrencias = [
+        ...validarPreRequisitosRET({
+          cpf: cpfTrab,
+          matricula,
+          codCateg,
+          dataEvento: dtAso,
+          eventoNome: "S-2220"
+        }),
+        ...validarRetificacao(indRetif, nrRecibo, "S-2220")
+      ];
+
+      if (!dtAso) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "402", regra: "REGRA_CAMPO_OBRIGATORIO",
+          origem: "Preenchimento SST (<dtAso>)",
+          mensagem: "A data de emissão do ASO (<dtAso>) é obrigatória.",
+          dica: "Informe a data em que o médico emitiu e assinou o Atestado de Saúde Ocupacional."
+        });
+      }
+
+      const procs = Array.from(document.querySelectorAll(".exm-proc")).map(el => el.value);
+      const dtsExm = Array.from(document.querySelectorAll(".exm-dt")).map(el => el.value);
+
+      if (procs.length === 0 || procs.some(p => !p)) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "451", regra: "REGRA_S2220_EXAME_OBRIGATORIO",
+          origem: "Preenchimento SST (Tabela 27 - <procRealizado>)",
+          mensagem: "Todo evento S-2220 deve conter pelo menos um procedimento diagnóstico válido da Tabela 27.",
+          dica: "Selecione o procedimento na caixa de busca da Tabela 27."
+        });
+      } else if (!procs.includes("0295")) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "455", regra: "REGRA_S2220_AVALIACAO_CLINICA_0295",
+          origem: "Regra de Negócio NR-07 / MOS S-1.3",
+          mensagem: "É obrigatório informar o código '0295' (Avaliação clínica ocupacional) no grupo <exame> para emissão de ASO.",
+          dica: "Mesmo quando o trabalhador realiza exames complementares (audiometria, espirometria, etc.), o ASO só existe com o exame clínico (código 0295 da Tabela 27)."
+        });
+      }
+
+      if (dtAso && dtsExm.some(d => d && d > dtAso)) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "458", regra: "REGRA_S2220_DATA_EXAME_POSTERIOR_ASO",
+          origem: "Consistência Cronológica SST (<dtExm> vs <dtAso>)",
+          mensagem: "A data de realização de um exame complementar (<dtExm>) não pode ser posterior à data de emissão do ASO (<dtAso>).",
+          dica: "O médico só pode concluir a aptidão no ASO após a realização dos exames complementares previstos no PCMSO."
+        });
+      }
+
+      if (!nmMed || !nrCRM || !nmResp || !respCRM) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "460", regra: "REGRA_S2220_MEDICOS_OBRIGATORIOS",
+          origem: "Preenchimento SST (<medico> e <respMonit>)",
+          mensagem: "Os dados do Médico Emitente do ASO e do Médico Responsável pelo PCMSO (Nome e CRM) são obrigatórios.",
+          dica: "Preencha tanto o médico que realizou o exame clínico quanto o médico responsável pelo PCMSO da empresa."
+        });
+      }
+
+      if (dtAso && dtTransmissao) {
+        const dAso = new Date(dtAso + "T00:00:00");
+        const prazoLimite = new Date(dAso.getFullYear(), dAso.getMonth() + 1, 15);
+        const dTrans = new Date(dtTransmissao + "T00:00:00");
+        if (dTrans > prazoLimite) {
+          ocorrencias.push({
+            tipo: "2 - Advertência", codigo: "902", regra: "ADVERTENCIA_PRAZO_S2220_DIA_15",
+            origem: "Prazo Legal MOS S-1.3",
+            mensagem: `Evento S-2220 transmitido após o dia 15 do mês subsequente à emissão do ASO (Limite: ${prazoLimite.toISOString().slice(0,10)}).`,
+            dica: "O prazo de envio do S-2220 é até o dia 15 do mês seguinte ao da realização do exame/emissão do ASO."
+          });
+        }
+      }
+
+      finalizarProcessamentoEvento("S-2220", cpfTrab, dtAso, ocorrencias, "retorno-s2220");
+      gerarPreviewXmlS2220();
+    }
+
+    function preencherExemploS2220() {
+      copiarRetParaFormularios();
+      document.getElementById("s2220_indRetif").value = "1";
+      toggleRecibo("s2220");
+      document.getElementById("s2220_tpExameOcup").value = "1";
+      document.getElementById("s2220_dtAso").value = "2026-11-22";
+      document.getElementById("s2220_dtTransmissao").value = "2026-12-05";
+      document.getElementById("s2220_resAso").value = "1";
+      document.getElementById("s2220_nmMed").value = "Dra. Helena Vasconcelos";
+      document.getElementById("s2220_nrCRM").value = "128945";
+      document.getElementById("s2220_cpfResp").value = "25478963210";
+      document.getElementById("s2220_nmResp").value = "Dr. Ricardo Alencar (Coord. PCMSO)";
+      document.getElementById("s2220_respCRM").value = "89412";
+    }
+
+    function gerarPreviewXmlS2220() {
+      const box = document.getElementById("xml-box-s2220");
+      const pre = document.getElementById("xml-pre-s2220");
+      box.classList.remove("hidden");
+      const rows = Array.from(document.querySelectorAll("#lista-exames-s2220 .repeatable-row")).map(r => `
+        <exame>
+          <dtExm>${r.querySelector(".exm-dt").value}</dtExm>
+          <procRealizado>${r.querySelector(".exm-proc").value}</procRealizado>
+          <ordExame>${r.querySelector(".exm-ord").value}</ordExame>
+          <indResult>${r.querySelector(".exm-res").value}</indResult>
+        </exame>`).join("");
+
+      pre.textContent = `<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtMonit/v_S_01_03_00">
+  <evtMonit Id="${gerarIdEventoXml("00002")}">
+    <ideEvento>
+      <indRetif>${document.getElementById("s2220_indRetif").value}</indRetif>
+      <tpAmb>2</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>Simulador_SST_Prof_ThiagoMoreno_1.3</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>${estadoRET.tpInsc}</tpInsc>
+      <nrInsc>${estadoRET.nrInsc}</nrInsc>
+    </ideEmpregador>
+    <ideVinculo>
+      <cpfTrab>${document.getElementById("s2220_cpfTrab").value}</cpfTrab>
+      <matricula>${document.getElementById("s2220_matricula").value}</matricula>
+    </ideVinculo>
+    <exMedOcup>
+      <tpExameOcup>${document.getElementById("s2220_tpExameOcup").value}</tpExameOcup>
+      <aso>
+        <dtAso>${document.getElementById("s2220_dtAso").value}</dtAso>
+        <resAso>${document.getElementById("s2220_resAso").value}</resAso>${rows}
+        <medico>
+          <nmMed>${document.getElementById("s2220_nmMed").value}</nmMed>
+          <nrCRM>${document.getElementById("s2220_nrCRM").value}</nrCRM>
+          <ufCRM>${document.getElementById("s2220_ufCRM").value}</ufCRM>
+        </medico>
+      </aso>
+      <respMonit>
+        <cpfResp>${document.getElementById("s2220_cpfResp").value}</cpfResp>
+        <nmResp>${document.getElementById("s2220_nmResp").value}</nmResp>
+        <nrCRM>${document.getElementById("s2220_respCRM").value}</nrCRM>
+        <ufCRM>${document.getElementById("s2220_respUF").value}</ufCRM>
+      </respMonit>
+    </exMedOcup>
+  </evtMonit>
+</eSocial>`;
+    }
+
+    // =========================================================================
+    // 10. VALIDAÇÕES ESPECÍFICAS: S-2240 (CONDIÇÕES AMBIENTAIS / AGENTES)
+    // =========================================================================
+    function transmitirS2240() {
+      const indRetif = document.getElementById("s2240_indRetif").value;
+      const nrRecibo = document.getElementById("s2240_nrRecibo").value.trim();
+      const cpfTrab = document.getElementById("s2240_cpfTrab").value.trim();
+      const matricula = document.getElementById("s2240_matricula").value.trim();
+      const codCateg = document.getElementById("s2240_codCateg").value.trim();
+      const dtIniCondicao = document.getElementById("s2240_dtIniCondicao").value;
+      const dtFimCondicao = document.getElementById("s2240_dtFimCondicao").value;
+      const dtTransmissao = document.getElementById("s2240_dtTransmissao").value;
+      const dscSetor = document.getElementById("s2240_dscSetor").value.trim();
+      const ambNrInsc = document.getElementById("s2240_amb_nrInsc").value.trim();
+      const localAmb = document.getElementById("s2240_localAmb").value;
+      const dscAtivDes = document.getElementById("s2240_dscAtivDes").value.trim();
+      const cpfResp = document.getElementById("s2240_cpfResp").value.trim();
+      const nrOC = document.getElementById("s2240_nrOC").value.trim();
+
+      const ocorrencias = [
+        ...validarPreRequisitosRET({
+          cpf: cpfTrab,
+          matricula,
+          codCateg,
+          dataEvento: dtIniCondicao,
+          eventoNome: "S-2240",
+          localNrInsc: localAmb === "1" ? ambNrInsc : null
+        }),
+        ...validarRetificacao(indRetif, nrRecibo, "S-2240")
+      ];
+
+      if (!dtIniCondicao) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "402", regra: "REGRA_CAMPO_OBRIGATORIO",
+          origem: "Preenchimento SST (<dtIniCondicao>)",
+          mensagem: "A data de início da condição ambiental (<dtIniCondicao>) é obrigatória.",
+          dica: "Informe a data em que o trabalhador iniciou exposição naquele ambiente/atividade."
+        });
+      }
+
+      if (dtIniCondicao && dtFimCondicao && dtFimCondicao < dtIniCondicao) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "470", regra: "REGRA_S2240_DATA_FIM_ANTERIOR_INICIO",
+          origem: "Preenchimento SST (<dtFimCondicao>)",
+          mensagem: "A data de fim da condição (<dtFimCondicao>) não pode ser anterior à data de início (<dtIniCondicao>).",
+          dica: "Corrija as datas de início e fim da exposição."
+        });
+      }
+
+      if (!dscSetor || !dscAtivDes || !ambNrInsc) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "472", regra: "REGRA_S2240_INFO_AMB_ATIVIDADE",
+          origem: "Preenchimento SST (<infoAmb> e <infoAtiv>)",
+          mensagem: "Descrição do setor, inscrição do ambiente e descrição das atividades desempenhadas são obrigatórias.",
+          dica: "A descrição das atividades alimenta diretamente o PPP eletrônico do trabalhador."
+        });
+      }
+
+      const agentesRows = Array.from(document.querySelectorAll("#lista-agentes-s2240 .repeatable-row"));
+      const codigosAg = agentesRows.map(r => r.querySelector(".ag-cod").value);
+
+      if (codigosAg.length === 0 || codigosAg.some(c => !c)) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "475", regra: "REGRA_S2240_AGENTE_OBRIGATORIO",
+          origem: "Preenchimento SST (Tabela 24 - <codAgNoc>)",
+          mensagem: "Informe ao menos um código da Tabela 24 (ou '09.01.001' caso haja ausência de agente nocivo).",
+          dica: "Mesmo para trabalhadores administrativos sem exposição a agentes nocivos do Anexo IV do Dec. 3.048/99, deve-se enviar o S-2240 com o código 09.01.001."
+        });
+      }
+
+      if (codigosAg.includes("09.01.001") && codigosAg.length > 1) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "478", regra: "REGRA_S2240_AUSENCIA_EXCLUSIVA",
+          origem: "Regra de Negócio Tabela 24 (<codAgNoc>)",
+          mensagem: "O código '09.01.001' (Ausência de agente nocivo) não pode ser informado em conjunto com outros agentes nocivos no mesmo evento.",
+          dica: "Remova os demais agentes ou substitua o código 09.01.001 pelo agente efetivamente presente."
+        });
+      }
+
+      agentesRows.forEach((r, idx) => {
+        const cod = r.querySelector(".ag-cod").value;
+        const tpAval = r.querySelector(".ag-tpAval").value;
+        const intConc = r.querySelector(".ag-intConc").value.trim();
+        const limTol = r.querySelector(".ag-limTol").value.trim();
+        if (cod && cod !== "09.01.001" && tpAval === "1" && (!intConc || !limTol)) {
+          ocorrencias.push({
+            tipo: "1 - Erro", codigo: "481", regra: "REGRA_S2240_AVALIACAO_QUANTITATIVA",
+            origem: `Preenchimento SST (Agente #${idx + 1} - Avaliação Quantitativa)`,
+            mensagem: `Para o agente ${cod} com critério quantitativo (<tpAval> = 1), é obrigatório informar Intensidade/Concentração (<intConc>) e Limite de Tolerância (<limTol>).`,
+            dica: "Agentes quantitativos (como ruído 02.01.014 ou calor 02.01.011) exigem os valores medidos no LTCAT."
+          });
+        }
+      });
+
+      if (!cpfResp || cpfResp.length !== 11 || !nrOC) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "485", regra: "REGRA_S2240_RESP_AMBIENTAL",
+          origem: "Preenchimento SST (<respReg>)",
+          mensagem: "O CPF (11 dígitos) e o registro no conselho de classe (CREA/CRM) do Responsável pelos Registros Ambientais são obrigatórios.",
+          dica: "Informe os dados do Engenheiro de Segurança do Trabalho ou Médico do Trabalho responsável pelo LTCAT."
+        });
+      }
+
+      if (dtIniCondicao && dtTransmissao) {
+        const dIni = new Date(dtIniCondicao + "T00:00:00");
+        const prazoLimite = new Date(dIni.getFullYear(), dIni.getMonth() + 1, 15);
+        const dTrans = new Date(dtTransmissao + "T00:00:00");
+        if (dTrans > prazoLimite) {
+          ocorrencias.push({
+            tipo: "2 - Advertência", codigo: "903", regra: "ADVERTENCIA_PRAZO_S2240_DIA_15",
+            origem: "Prazo Legal MOS S-1.3",
+            mensagem: `Evento S-2240 transmitido após o dia 15 do mês subsequente ao início da condição ambiental (Limite: ${prazoLimite.toISOString().slice(0,10)}).`,
+            dica: "O prazo de envio do S-2240 é até o dia 15 do mês seguinte ao início da exposição ou alteração de ambiente."
+          });
+        }
+      }
+
+      finalizarProcessamentoEvento("S-2240", cpfTrab, dtIniCondicao, ocorrencias, "retorno-s2240");
+      gerarPreviewXmlS2240();
+    }
+
+    function preencherExemploS2240() {
+      copiarRetParaFormularios();
+      document.getElementById("s2240_indRetif").value = "1";
+      toggleRecibo("s2240");
+      document.getElementById("s2240_dtIniCondicao").value = "2026-11-01";
+      document.getElementById("s2240_dtTransmissao").value = "2026-12-08";
+      document.getElementById("s2240_dscSetor").value = "Setor de Estamparia e Prensas - Galpão Industrial";
+      document.getElementById("s2240_dscAtivDes").value = "Operação de prensas hidráulicas e excêntricas para conformação de chapas metálicas, abastecimento de matéria-prima e inspeção dimensional.";
+      const primeiraLinha = document.querySelector("#lista-agentes-s2240 .repeatable-row");
+      if (primeiraLinha) {
+        primeiraLinha.querySelector(".ag-tpAval").value = "1";
+        primeiraLinha.querySelector(".ag-intConc").value = "88.4";
+        primeiraLinha.querySelector(".ag-limTol").value = "85.0";
+        primeiraLinha.querySelector(".ag-unMed").value = "3";
+        primeiraLinha.querySelector(".ag-tec").value = "Dosimetria de ruído ocupacional - NHO-01 Fundacentro";
+        primeiraLinha.querySelector(".ag-epc").value = "2";
+        primeiraLinha.querySelector(".ag-eficEpc").value = "N";
+        primeiraLinha.querySelector(".ag-epi").value = "2";
+        primeiraLinha.querySelector(".ag-eficEpi").value = "S";
+        primeiraLinha.querySelector(".ag-ca").value = "14235";
+      }
+      document.getElementById("s2240_cpfResp").value = "31245698700";
+      document.getElementById("s2240_nrOC").value = "5069123456";
+    }
+
+    function gerarPreviewXmlS2240() {
+      const box = document.getElementById("xml-box-s2240");
+      const pre = document.getElementById("xml-pre-s2240");
+      box.classList.remove("hidden");
+      const ags = Array.from(document.querySelectorAll("#lista-agentes-s2240 .repeatable-row")).map(r => `
+      <agNoc>
+        <codAgNoc>${r.querySelector(".ag-cod").value}</codAgNoc>
+        <tpAval>${r.querySelector(".ag-tpAval").value}</tpAval>
+        <intConc>${r.querySelector(".ag-intConc").value}</intConc>
+        <limTol>${r.querySelector(".ag-limTol").value}</limTol>
+        <epcEpi>
+          <utilizEPC>${r.querySelector(".ag-epc").value}</utilizEPC>
+          <utilizEPI>${r.querySelector(".ag-epi").value}</utilizEPI>
+          <eficEpi>${r.querySelector(".ag-eficEpi").value}</eficEpi>
+          <epi><docAval>${r.querySelector(".ag-ca").value}</docAval></epi>
+        </epcEpi>
+      </agNoc>`).join("");
+
+      pre.textContent = `<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtExpRisco/v_S_01_03_00">
+  <evtExpRisco Id="${gerarIdEventoXml("00003")}">
+    <ideEvento>
+      <indRetif>${document.getElementById("s2240_indRetif").value}</indRetif>
+      <tpAmb>2</tpAmb>
+      <procEmi>1</procEmi>
+      <verProc>Simulador_SST_Prof_ThiagoMoreno_1.3</verProc>
+    </ideEvento>
+    <ideEmpregador>
+      <tpInsc>${estadoRET.tpInsc}</tpInsc>
+      <nrInsc>${estadoRET.nrInsc}</nrInsc>
+    </ideEmpregador>
+    <ideVinculo>
+      <cpfTrab>${document.getElementById("s2240_cpfTrab").value}</cpfTrab>
+      <matricula>${document.getElementById("s2240_matricula").value}</matricula>
+    </ideVinculo>
+    <infoExpRisco>
+      <dtIniCondicao>${document.getElementById("s2240_dtIniCondicao").value}</dtIniCondicao>
+      <infoAmb>
+        <localAmb>${document.getElementById("s2240_localAmb").value}</localAmb>
+        <dscSetor>${document.getElementById("s2240_dscSetor").value}</dscSetor>
+        <tpInsc>${document.getElementById("s2240_amb_tpInsc").value}</tpInsc>
+        <nrInsc>${document.getElementById("s2240_amb_nrInsc").value}</nrInsc>
+      </infoAmb>
+      <infoAtiv>
+        <dscAtivDes>${document.getElementById("s2240_dscAtivDes").value}</dscAtivDes>
+      </infoAtiv>${ags}
+      <respReg>
+        <cpfResp>${document.getElementById("s2240_cpfResp").value}</cpfResp>
+        <ideOC>${document.getElementById("s2240_ideOC").value}</ideOC>
+        <nrOC>${document.getElementById("s2240_nrOC").value}</nrOC>
+        <ufOC>${document.getElementById("s2240_ufOC").value}</ufOC>
+      </respReg>
+    </infoExpRisco>
+  </evtExpRisco>
+</eSocial>`;
+    }
+
+    // =========================================================================
+    // 11. EVENTOS OPTATIVOS: S-2230, S-2221 e S-3000
+    // =========================================================================
+    function transmitirS2230() {
+      const cpf = document.getElementById("s2230_cpfTrab").value.trim();
+      const mat = document.getElementById("s2230_matricula").value.trim();
+      const dtIni = document.getElementById("s2230_dtIniAfast").value;
+      const mot = document.getElementById("s2230_codMotAfast").value;
+
+      const ocorrencias = validarPreRequisitosRET({ cpf, matricula: mat, dataEvento: dtIni, eventoNome: "S-2230" });
+      if (!dtIni) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "402", regra: "REGRA_CAMPO_OBRIGATORIO",
+          origem: "Preenchimento (<dtIniAfast>)",
+          mensagem: "A data de início do afastamento é obrigatória.",
+          dica: "Informe a data inicial do afastamento conforme atestado médico."
+        });
+      }
+      if (mot === "01") {
+        const temCat = recibosAtivos.some(r => r.evento === "S-2210" && r.cpf === cpf && !r.excluido);
+        if (!temCat) {
+          ocorrencias.push({
+            tipo: "2 - Advertência", codigo: "910", regra: "ADVERTENCIA_AFASTAMENTO_SEM_CAT",
+            origem: "Integração SST x DP (S-2210 x S-2230)",
+            mensagem: "Afastamento por motivo '01 - Acidente/Doença do trabalho' sem CAT (S-2210) localizada previamente para este CPF.",
+            dica: "Sempre que o afastamento decorrer de acidente de trabalho (motivo 01), certifique-se de que o SST já transmitiu o S-2210."
+          });
+        }
+      }
+      finalizarProcessamentoEvento("S-2230", cpf, dtIni, ocorrencias, "retorno-s2230");
+    }
+
+    function preencherExemploS2230() {
+      copiarRetParaFormularios();
+      document.getElementById("s2230_dtIniAfast").value = "2026-11-25";
+      document.getElementById("s2230_codMotAfast").value = "01";
+    }
+
+    function transmitirS2221() {
+      const cpf = document.getElementById("s2221_cpfTrab").value.trim();
+      const mat = document.getElementById("s2221_matricula").value.trim();
+      const dtExame = document.getElementById("s2221_dtExame").value;
+      const cnpjLab = document.getElementById("s2221_cnpjLab").value.trim();
+      const codSeq = document.getElementById("s2221_codSeqExame").value.trim();
+
+      const ocorrencias = validarPreRequisitosRET({ cpf, matricula: mat, dataEvento: dtExame, eventoNome: "S-2221" });
+      if (!dtExame || cnpjLab.length !== 14 || !codSeq) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "491", regra: "REGRA_S2221_DADOS_TOXICOLOGICO",
+          origem: "Preenchimento SST (<exameToxic>)",
+          mensagem: "Data da coleta, CNPJ do laboratório (14 dígitos) e Código Sequencial do Exame Toxicológico são obrigatórios.",
+          dica: "O exame toxicológico é obrigatório na admissão e desligamento de motoristas profissionais (CBOs 7823, 7824, 7825)."
+        });
+      }
+      finalizarProcessamentoEvento("S-2221", cpf, dtExame, ocorrencias, "retorno-s2221");
+    }
+
+    function preencherExemploS2221() {
+      copiarRetParaFormularios();
+      document.getElementById("s2221_dtExame").value = "2026-11-18";
+      document.getElementById("s2221_cnpjLab").value = "11222333000144";
+      document.getElementById("s2221_codSeqExame").value = "TX987654321";
+      document.getElementById("s2221_medico").value = "Dr. Marcos Lima - CRM 112233/SP";
+    }
+
+    function atualizarListaRecibosS3000() {
+      const box = document.getElementById("lista-recibos-ativos");
+      const ativos = recibosAtivos.filter(r => !r.excluido);
+      if (ativos.length === 0) {
+        box.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px;">Nenhum evento transmitido e ativo nesta sessão para exclusão.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <table class="esocial-table">
+          <thead><tr><th>Evento</th><th>CPF</th><th>Data Ref.</th><th>Nº Recibo</th><th>Ação</th></tr></thead>
+          <tbody>
+            ${ativos.map(r => `
+              <tr>
+                <td><strong>${r.evento}</strong></td>
+                <td>${r.cpf}</td>
+                <td>${r.dataRef || "-"}</td>
+                <td style="font-family:Consolas,monospace;">${r.recibo}</td>
+                <td><button type="button" class="btn btn-outline btn-sm" onclick="selecionarReciboParaExcluir('${r.evento}', '${r.recibo}', '${r.cpf}')">Selecionar</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function selecionarReciboParaExcluir(ev, rec, cpf) {
+      document.getElementById("s3000_tpEvento").value = ev;
+      document.getElementById("s3000_nrRecEvt").value = rec;
+      document.getElementById("s3000_cpfTrab").value = cpf;
+    }
+
+    function transmitirS3000() {
+      const tpEvento = document.getElementById("s3000_tpEvento").value;
+      const nrRecEvt = document.getElementById("s3000_nrRecEvt").value.trim();
+      const cpf = document.getElementById("s3000_cpfTrab").value.trim();
+      const ocorrencias = [];
+
+      const alvo = recibosAtivos.find(r => r.recibo === nrRecEvt && r.evento === tpEvento && !r.excluido);
+      if (!alvo) {
+        ocorrencias.push({
+          tipo: "1 - Erro", codigo: "505", regra: "REGRA_S3000_EVENTO_EXISTENTE",
+          origem: "Preenchimento Exclusão (<nrRecEvt>)",
+          mensagem: `Recibo '${nrRecEvt}' não encontrado ou já excluído anteriormente para o evento ${tpEvento}.`,
+          dica: "Selecione um recibo válido na tabela acima."
+        });
+      } else {
+        alvo.excluido = true;
+      }
+
+      finalizarProcessamentoEvento("S-3000", cpf, new Date().toISOString().slice(0,10), ocorrencias, "retorno-s3000");
+      atualizarListaRecibosS3000();
+    }
+
+    // =========================================================================
+    // 12. RENDERIZAÇÃO DO RETORNO DO AMBIENTE NACIONAL E REGISTRO NO HISTÓRICO
+    // =========================================================================
+    function finalizarProcessamentoEvento(evento, cpf, dataRef, ocorrencias, containerId) {
+      const errosFatais = ocorrencias.filter(o => o.tipo.startsWith("1"));
+      const aprovado = errosFatais.length === 0;
+      const recibo = aprovado ? `1.1.${Math.floor(100000000000000 + Math.random() * 900000000000000)}` : null;
+      const protocolo = `1.2.202612.${Math.floor(10000000 + Math.random() * 89999999)}`;
+      const agora = new Date().toLocaleString("pt-BR");
+
+      if (aprovado && evento !== "S-3000") {
+        recibosAtivos.push({ evento, cpf, dataRef, recibo, excluido: false });
+      }
+
+      historicoTransmissoes.push({
+        hora: agora,
+        evento,
+        cpf,
+        dataRef,
+        status: aprovado ? (ocorrencias.length > 0 ? "201 - Autorizado com Advertência" : "201 - Lote Processado com Sucesso") : "401 - Rejeitado por Inconsistência",
+        aprovado,
+        recibo,
+        ocorrencias
+      });
+
+      const el = document.getElementById(containerId);
+      const classeBox = !aprovado ? "erro" : (ocorrencias.length > 0 ? "advertencia" : "sucesso");
+      const tituloStatus = !aprovado
+        ? "❌ 401 - LOTE REJEITADO PELO AMBIENTE NACIONAL DO eSOCIAL"
+        : (ocorrencias.length > 0
+            ? "⚠️ 201 - EVENTO AUTORIZADO COM ADVERTÊNCIA"
+            : "✅ 201 - EVENTO RECEPCIONADO E AUTORIZADO COM SUCESSO");
+
+      el.innerHTML = `
+        <div class="retorno-box ${classeBox}">
+          <div style="font-weight:800; font-size:14px; margin-bottom:6px;">${tituloStatus}</div>
+          <div style="font-size:12px;">
+            <strong>Evento:</strong> ${evento} | <strong>Protocolo Envio:</strong> ${protocolo} |
+            <strong>Recibo de Entrega:</strong> <span style="font-family:Consolas,monospace; font-weight:700;">${recibo || "NÃO GERADO (Evento Rejeitado)"}</span>
+          </div>
+          ${ocorrencias.length > 0 ? `
+            <div style="margin-top:10px; font-weight:700; font-size:12.5px;">Ocorrências Retornadas pelo Validador S-1.3 (${ocorrencias.length}):</div>
+            ${ocorrencias.map(oc => `
+              <div class="ocorrencia-item">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                  <span class="status-pill ${oc.tipo.startsWith("1") ? "pill-err" : "pill-warn"}">${oc.tipo} | Cód. ${oc.codigo}</span>
+                  <span style="font-family:Consolas,monospace; font-size:11.5px; color:#475569; font-weight:700;">${oc.regra}</span>
+                </div>
+                <div style="margin-top:6px; font-weight:600; color:#1e293b;">${oc.mensagem}</div>
+                <div style="margin-top:3px; font-size:11.5px; color:#64748b;"><strong>Origem provável:</strong> ${oc.origem}</div>
+                <div class="pedagogia-tip">
+                  <strong>💡 Modo Professor (Diagnóstico & Solução):</strong> ${oc.dica}
+                </div>
+              </div>
+            `).join("")}
+          ` : `
+            <div class="pedagogia-tip" style="margin-top:10px;">
+              <strong>💡 Parabéns!</strong> O evento cumpriu todos os pré-requisitos do RET (S-1000, S-1005, S-2200/S-2300) e todas as regras de preenchimento e tabelas do leiaute S-1.3. Você pode copiar o recibo acima para simular uma <strong>Retificação (indRetif = 2)</strong> ou <strong>Exclusão (S-3000)</strong>.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. RELATÓRIO DE DESEMPENHO E GERAÇÃO DE PDF
+    // =========================================================================
+    function atualizarRelatorioPDF() {
+      const nome = document.getElementById("alunoNome").value.trim() || "Estudante";
+      const turma = document.getElementById("alunoTurma").value.trim() || "Não informada";
+      document.getElementById("pdf_nomeAluno").textContent = nome;
+      document.getElementById("pdf_turmaAluno").textContent = turma;
+      document.getElementById("pdf_dataHora").textContent = new Date().toLocaleString("pt-BR");
+
+      const total = historicoTransmissoes.length;
+      const sucessos = historicoTransmissoes.filter(h => h.aprovado).length;
+      const erros = total - sucessos;
+
+      document.getElementById("stat_total").textContent = total;
+      document.getElementById("stat_sucesso").textContent = sucessos;
+      document.getElementById("stat_erros").textContent = erros;
+
+      const histContainer = document.getElementById("tabela-historico-container");
+      if (total === 0) {
+        histContainer.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">Nenhuma transmissão realizada nesta sessão.</p>`;
+      } else {
+        histContainer.innerHTML = `
+          <table class="esocial-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Data/Hora</th>
+                <th>Evento</th>
+                <th>CPF Trabalhador</th>
+                <th>Resultado</th>
+                <th>Recibo / Regras Acionadas</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${historicoTransmissoes.map((h, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${h.hora}</td>
+                  <td><strong>${h.evento}</strong></td>
+                  <td>${h.cpf}</td>
+                  <td><span class="status-pill ${h.aprovado ? "pill-ok" : "pill-err"}">${h.status}</span></td>
+                  <td>
+                    ${h.recibo ? `<div><strong>Recibo:</strong> ${h.recibo}</div>` : ""}
+                    ${h.ocorrencias.map(o => `<div>• [${o.regra}] ${o.mensagem}</div>`).join("")}
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      const regrasFalhas = new Set();
+      historicoTransmissoes.forEach(h => h.ocorrencias.forEach(o => regrasFalhas.add(o.regra)));
+
+      const orientacoes = [
+        "<strong>1. Encadeamento Obrigatório no RET:</strong> O módulo de SST não cria cadastros no eSocial. Sempre valide com o RH/DP se o Empregador (S-1000), Estabelecimentos (S-1005) e a Admissão definitiva (S-2200/S-2300) já foram transmitidos antes de enviar S-2210, S-2220 ou S-2240.",
+        "<strong>2. Atenção ao S-2190 (Preliminar):</strong> O envio do S-2190 não libera a transmissão dos eventos de SST. É indispensável que o S-2200 completo esteja processado no RET.",
+        "<strong>3. Prazos Legais (MOS S-1.3):</strong> S-2210 (CAT) até o 1º dia útil seguinte ao acidente (ou imediato em caso de óbito); S-2220 e S-2240 até o dia 15 do mês subsequente à emissão do ASO ou início da condição ambiental."
+      ];
+
+      if (regrasFalhas.has("REGRA_S2220_AVALIACAO_CLINICA_0295")) {
+        orientacoes.push("<strong>4. Ponto de Atenção Identificado (S-2220):</strong> Você tentou transmitir um ASO sem o código <code>0295</code> (Avaliação clínica ocupacional). Pela NR-07 e leiaute S-1.3, todo ASO exige o procedimento 0295 na Tabela 27.");
+      }
+      if (regrasFalhas.has("REGRA_S2240_AUSENCIA_EXCLUSIVA") || regrasFalhas.has("REGRA_S2240_AVALIACAO_QUANTITATIVA")) {
+        orientacoes.push("<strong>5. Ponto de Atenção Identificado (S-2240):</strong> Revise o preenchimento da Tabela 24: o código <code>09.01.001</code> (ausência de agente nocivo) é exclusivo, e agentes quantitativos exigem intensidade/concentração e limite de tolerância.");
+      }
+      if (regrasFalhas.has("REGRA_VINCULO_ATIVO_NA_DTEVENTO") || regrasFalhas.has("REGRA_EXISTE_INFO_EMPREGADOR")) {
+        orientacoes.push("<strong>6. Diagnóstico de Falha Prévia (RH/DP):</strong> Durante o simulado ocorreram bloqueios originados em eventos de tabela ou vínculo (S-1000, S-2200 ou S-2299). Na prática profissional, isso exige alinhamento imediato entre a equipe de SST e o Departamento Pessoal.");
+      }
+
+      document.getElementById("orientacoes-pdf-box").innerHTML = orientacoes.map(p => `<p style="margin-bottom:6px;">${p}</p>`).join("");
+    }
+
+    function imprimirRelatorioPDF() {
+      atualizarRelatorioPDF();
+      window.print();
+    }
+  </script>
+</body>
+</html>
